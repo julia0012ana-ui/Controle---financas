@@ -28,9 +28,7 @@ button { cursor:pointer; border:none; border-radius:11px; padding:12px 15px; fon
 .red { background:#fee2e2; }
 .blue { background:#dbeafe; }
 .yellow { background:#fef3c7; }
-.expense { display:flex; justify-content:space-between; align-items:center; padding:11px; border-bottom:1px solid #eee; }
-.bar { height:22px; background:#e5e7eb; border-radius:999px; overflow:hidden; margin:6px 0 14px; }
-.fill { height:100%; background:linear-gradient(90deg,#34d399,#059669); width:0; transition:.6s; }
+.expense { display:flex; justify-content:space-between; align-items:center; padding:12px; border-bottom:1px solid #eee; }
 .tip { background:#ecfdf5; border-left:6px solid #10b981; padding:13px; margin:10px 0; border-radius:9px; }
 .alert { background:#fff7ed; border-left:6px solid #f97316; padding:13px; margin:10px 0; border-radius:9px; }
 .motiv { background:linear-gradient(135deg,#fef3c7,#dcfce7); padding:16px; border-radius:14px; text-align:center; font-weight:bold; font-size:17px; }
@@ -71,7 +69,7 @@ small { color:#64748b; }
       </div>
     </div>
     <div style="margin-top:14px;">
-      <button class="primary" onclick="salvarPerfil()">💾 Salvar</button>
+      <button class="primary" onclick="salvarPerfil()">💾 Salvar Perfil</button>
       <button class="secondary" onclick="carregarPerfil()">📂 Carregar</button>
       <button class="danger" onclick="apagarPerfil()">🗑️ Apagar</button>
     </div>
@@ -113,8 +111,8 @@ small { color:#64748b; }
       </div>
     </div>
     <div style="margin-top:12px;">
-      <button class="secondary" onclick="addGasto()">➕ Adicionar</button>
-      <button class="warn" onclick="addCategoria()">✨ Nova</button>
+      <button class="secondary" onclick="addGasto()">➕ Adicionar Gasto</button>
+      <button class="warn" onclick="addCategoria()">✨ Nova Categoria</button>
       <button class="primary" onclick="calcular()">📊 Atualizar</button>
     </div>
     <div id="listaGastos" style="margin-top:16px;"></div>
@@ -139,6 +137,8 @@ small { color:#64748b; }
         <canvas id="graficoPizza" width="260" height="260"></canvas>
       </div>
     </div>
+
+    <div id="maiorGasto" style="margin-top:18px;"></div>
     <div id="porcentagens" style="margin-top:18px;"></div>
   </div>
 
@@ -170,7 +170,7 @@ small { color:#64748b; }
   </div>
 
   <div class="card">
-    <button class="danger" onclick="limparAtual()">Limpar Dados Atuais</button>
+    <button class="danger" onclick="limparAtual()">Limpar Gastos</button>
   </div>
 
 </div>
@@ -188,7 +188,10 @@ const frases = [
   "Hoje você cuida do dinheiro, amanhã ele cuida de você! ❤️",
   "Não desista! Sua meta está mais perto! 🎯",
   "Economizar também é se amar! 🥰",
-  "Disciplina hoje, tranquilidade amanhã! ✨"
+  "Disciplina hoje, tranquilidade amanhã! ✨",
+  "Você é capaz de chegar onde quer! 🤍",
+  "Guarde hoje, sorria amanhã! 😍",
+  "Cada escolha boa é uma vitória! 🏆"
 ];
 
 function money(v){
@@ -196,7 +199,8 @@ function money(v){
 }
 
 function novaFrase(){
-  document.getElementById('fraseMotiv').textContent = frases[Math.floor(Math.random()*frases.length)];
+  const sorte = Math.floor(Math.random() * frases.length);
+  document.getElementById('fraseMotiv').textContent = frases[sorte];
 }
 
 function ativarNotificacao(){
@@ -204,13 +208,11 @@ function ativarNotificacao(){
     document.getElementById('statusNotif').textContent = "Seu navegador não aceita.";
     return;
   }
+
   Notification.requestPermission().then(perm=>{
     if(perm === "granted"){
       document.getElementById('statusNotif').textContent = "✅ Ativado!";
       new Notification("Parabéns! 💰", { body: "Vamos economizar hoje!" });
-      setTimeout(()=>{
-        new Notification("Lembrete 💛", { body: frases[Math.floor(Math.random()*frases.length)] });
-      }, 20000);
     } else {
       document.getElementById('statusNotif').textContent = "Permissão negada.";
     }
@@ -218,6 +220,10 @@ function ativarNotificacao(){
 }
 
 function salvarSonhos(){
+  if(!perfilAtual){
+    alert("Primeiro salve o perfil!");
+    return;
+  }
   const texto = document.getElementById('sonhos').value;
   localStorage.setItem('sonhos_'+perfilAtual, texto);
   mostrarSonhos();
@@ -251,7 +257,11 @@ function carregarDados(){
 
 function salvarPerfil(){
   const nome = document.getElementById('nomePerfil').value.trim();
-  if(!nome){ alert('Digite o nome!'); return; }
+  if(!nome){
+    alert('Digite o nome do perfil!');
+    return;
+  }
+
   const dados = {
     salario: document.getElementById('salario').value,
     lazerPct: document.getElementById('lazerPct').value,
@@ -261,17 +271,25 @@ function salvarPerfil(){
     jaGuardou: document.getElementById('jaGuardou').value,
     juros: document.getElementById('juros').value
   };
+
   localStorage.setItem('perfil_'+nome, JSON.stringify(dados));
   localStorage.setItem('perfilAtual', nome);
   perfilAtual = nome;
+
   document.getElementById('statusPerfil').textContent = 'Salvo: ' + nome;
   alert('Perfil salvo!');
 }
 
 function carregarPerfil(){
   const nome = document.getElementById('nomePerfil').value.trim();
-  if(!nome){ alert('Digite o nome!'); return; }
-  if(!localStorage.getItem('perfil_'+nome)){ alert('Não existe!'); return; }
+  if(!nome){
+    alert('Digite o nome!');
+    return;
+  }
+  if(!localStorage.getItem('perfil_'+nome)){
+    alert('Esse perfil não existe!');
+    return;
+  }
   localStorage.setItem('perfilAtual', nome);
   perfilAtual = nome;
   carregarDados();
@@ -285,25 +303,39 @@ function apagarPerfil(){
     localStorage.removeItem('sonhos_'+nome);
     localStorage.removeItem('perfilAtual');
     perfilAtual = '';
+    gastos = [];
     location.reload();
   }
 }
 
 function addGasto(){
+  if(!perfilAtual){
+    alert("Primeiro salve o perfil!");
+    return;
+  }
+
   const cat = document.getElementById('categoria').value;
   const val = parseFloat(document.getElementById('valorGasto').value);
-  if(!val || val <= 0){ alert('Valor inválido!'); return; }
-  gastos.push({cat, val});
+
+  if(!val || val <= 0){
+    alert('Coloque um valor válido!');
+    return;
+  }
+
+  gastos.push({cat: cat, val: val});
   document.getElementById('valorGasto').value = '';
+
   render();
   calcular();
+  salvarPerfil();
 }
 
 function addCategoria(){
   const nome = prompt('Nova categoria:');
   if(!nome) return;
   const opt = document.createElement('option');
-  opt.value = nome; opt.textContent = nome;
+  opt.value = nome;
+  opt.textContent = nome;
   document.getElementById('categoria').appendChild(opt);
 }
 
@@ -311,13 +343,26 @@ function remover(i){
   gastos.splice(i,1);
   render();
   calcular();
+  salvarPerfil();
 }
 
 function render(){
   const div = document.getElementById('listaGastos');
   div.innerHTML = '';
+
+  if(gastos.length === 0){
+    div.innerHTML = '<p style="color:#666;">Nenhum gasto adicionado ainda.</p>';
+    return;
+  }
+
   gastos.forEach((g,i)=>{
-    div.innerHTML += `<div class="expense"><strong>${g.cat}</strong><span>${money(g.val)}</span><button class="danger" onclick="remover(${i})">X</button></div>`;
+    div.innerHTML += `
+      <div class="expense">
+        <strong>${g.cat}</strong>
+        <span>${money(g.val)}</span>
+        <button class="danger" onclick="remover(${i})">X</button>
+      </div>
+    `;
   });
 }
 
@@ -353,25 +398,31 @@ function calcular(){
   document.getElementById('lazer').textContent = money(lazer);
 
   const agrupado = {};
-  gastos.forEach(g=>{ agrupado[g.cat] = (agrupado[g.cat]||0)+g.val; });
-  desenharGraficos(agrupado);
-
-  let html = '';
-  Object.keys(agrupado).forEach(cat=>{
-    const v = agrupado[cat];
-    const pct = salario > 0 ? (v/salario*100) : 0;
-    html += `<div><div style="display:flex;justify-content:space-between;"><strong>${cat}</strong><span>${money(v)} - ${pct.toFixed(1)}%</span></div><div class="bar"><div class="fill" style="width:${Math.min(pct,100)}%"></div></div></div>`;
+  gastos.forEach(g=>{
+    agrupado[g.cat] = (agrupado[g.cat]||0) + g.val;
   });
-  document.getElementById('porcentagens').innerHTML = html;
 
-  let dicas = '';
-  if(salario === 0){
-    dicas += '<div class="alert">Coloque seu salário para eu te ajudar melhor!</div>';
+  if(Object.keys(agrupado).length > 0){
+    desenharGraficos(agrupado);
   }
-  if(sobra < 0){
-    dicas += '<div class="alert">⚠️ Você está gastando mais do que ganha! Corte primeiro os maiores gastos.</div>';
-  } else if(sobra > 0){
-    const guardar = sobra - lazer;
-    dicas += `<div class="tip">Depois do seu lazer, você consegue guardar aproximadamente ${money(guardar)} por mês!</div>`;
-    if(guardar > 0){
-      dicas += '<div class="tip">Separe esse
+
+  let maiorCat = '';
+  let maiorValor = 0;
+
+  Object.keys(agrupado).forEach(cat=>{
+    if(agrupado[cat] > maiorValor){
+      maiorValor = agrupado[cat];
+      maiorCat = cat;
+    }
+  });
+
+  if(maiorCat){
+    const pctMaior = salario > 0 ? (maiorValor / salario * 100) : 0;
+    document.getElementById('maiorGasto').innerHTML =
+      `<div class="alert">
+        🏆 Seu maior gasto é: <strong>${maiorCat}</strong><br>
+        Valor: ${money(maiorValor)}<br>
+        Representa: ${pctMaior.toFixed(1)}% do seu salário
+      </div>`;
+  } else {
+    document.getElementById('
