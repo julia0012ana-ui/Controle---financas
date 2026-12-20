@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minhas Finanças e Sonhos</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+body { background:#f0f7ff; color:#222; padding:14px; }
+.container { max-width:920px; margin:0 auto; }
+h1 { text-align:center; color:#064e3b; margin:10px 0 18px; }
+.card { background:#fff; border-radius:16px; padding:20px; margin:16px 0; box-shadow:0 4px 14px rgba(0,0,0,.08); }
+.row { display:flex; flex-wrap:wrap; gap:12px; }
+.col { flex:1; min-width:210px; }
+label { display:block; font-weight:bold; margin:10px 0 5px; }
+input, select, textarea { width:100%; padding:12px; border:1px solid #cbd5e1; border-radius:10px; font-size:15px; }
+textarea { min-height:90px; resize:vertical; }
+button { cursor:pointer; border:none; border-radius:11px; padding:12px 15px; font-weight:bold; font-size:15px; margin:4px; }
+.primary { background:#10b981; color:#fff; }
+.secondary { background:#3b82f6; color:#fff; }
+.danger { background:#ef4444; color:#fff; }
+.warn { background:#f59e0b; color:#111; }
+.dark { background:#0f172a; color:#fff; }
+.summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+.box { padding:16px; border-radius:14px; text-align:center; }
+.green { background:#dcfce7; }
+.red { background:#fee2e2; }
+.blue { background:#dbeafe; }
+.yellow { background:#fef3c7; }
+.expense { display:flex; justify-content:space-between; align-items:center; padding:11px; border-bottom:1px solid #eee; }
+.bar { height:22px; background:#e5e7eb; border-radius:999px; overflow:hidden; margin:6px 0 14px; }
+.fill { height:100%; background:linear-gradient(90deg,#34d399,#059669); width:0; transition:.6s; }
+.tip { background:#ecfdf5; border-left:6px solid #10b981; padding:13px; margin:10px 0; border-radius:9px; }
+.alert { background:#fff7ed; border-left:6px solid #f97316; padding:13px; margin:10px 0; border-radius:9px; }
+.motiv { background:linear-gradient(135deg,#fef3c7,#dcfce7); padding:16px; border-radius:14px; text-align:center; font-weight:bold; font-size:17px; }
+.charts { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; align-items:center; }
+canvas { max-width:100%; }
+small { color:#64748b; }
+@media (max-width:600px){ body{padding:8px;} .card{padding:15px;} }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <h1>💰 Minhas Finanças e Sonhos</h1>
+
+  <div class="card">
+    <div class="motiv" id="fraseMotiv">Carregando motivação...</div>
+    <div style="text-align:center; margin-top:10px;">
+      <button class="warn" onclick="novaFrase()">✨ Nova Frase</button>
+      <button class="secondary" onclick="ativarNotificacao()">🔔 Ativar Notificação</button>
+    </div>
+    <p id="statusNotif" style="text-align:center; margin-top:8px;"></p>
+  </div>
+
+  <div class="card">
+    <h2>👤 Meu Perfil</h2>
+    <div class="row">
+      <div class="col">
+        <label>Nome do Perfil</label>
+        <input id="nomePerfil" placeholder="Ex: Julia">
+      </div>
+      <div class="col">
+        <label>Salário mensal R$</label>
+        <input id="salario" type="number" placeholder="Ex: 2800">
+      </div>
+      <div class="col">
+        <label>Lazer desejado (%)</label>
+        <input id="lazerPct" type="number" value="10" min="0" max="100">
+      </div>
+    </div>
+    <div style="margin-top:14px;">
+      <button class="primary" onclick="salvarPerfil()">💾 Salvar</button>
+      <button class="secondary" onclick="carregarPerfil()">📂 Carregar</button>
+      <button class="danger" onclick="apagarPerfil()">🗑️ Apagar</button>
+    </div>
+    <p id="statusPerfil"></p>
+  </div>
+
+  <div class="card">
+    <h2>🌟 Meus Sonhos e Metas</h2>
+    <textarea id="sonhos" placeholder="Ex: Comprar minha casa, viajar, reserva de emergência..."></textarea>
+    <div style="margin-top:10px;">
+      <button class="primary" onclick="salvarSonhos()">💾 Salvar Sonhos</button>
+    </div>
+    <div class="tip" id="mostrarSonhos"></div>
+  </div>
+
+  <div class="card">
+    <h2>🧾 Meus Gastos</h2>
+    <div class="row">
+      <div class="col">
+        <label>Categoria</label>
+        <select id="categoria">
+          <option>🚗 Carro</option>
+          <option>🏠 Aluguel</option>
+          <option>💡 Luz</option>
+          <option>💧 Água</option>
+          <option>🛒 Mercado</option>
+          <option>🍽️ Restaurantes</option>
+          <option>⚽ Futebol</option>
+          <option>🎁 Presentes</option>
+          <option>🧼 Higiene</option>
+          <option>🚌 Transporte</option>
+          <option>⛽ Gasolina</option>
+          <option>🏙️ Ir à cidade</option>
+        </select>
+      </div>
+      <div class="col">
+        <label>Valor R$</label>
+        <input id="valorGasto" type="number" placeholder="Ex: 65">
+      </div>
+    </div>
+    <div style="margin-top:12px;">
+      <button class="secondary" onclick="addGasto()">➕ Adicionar</button>
+      <button class="warn" onclick="addCategoria()">✨ Nova</button>
+      <button class="primary" onclick="calcular()">📊 Atualizar</button>
+    </div>
+    <div id="listaGastos" style="margin-top:16px;"></div>
+  </div>
+
+  <div class="card">
+    <h2>📊 Resumo</h2>
+    <div class="summary">
+      <div class="box green"><strong>Entrada</strong><h3 id="entrada">R$ 0,00</h3></div>
+      <div class="box red"><strong>Gasto</strong><h3 id="totalGasto">R$ 0,00</h3></div>
+      <div class="box blue"><strong>Sobra</strong><h3 id="sobra">R$ 0,00</h3></div>
+      <div class="box yellow"><strong>Lazer</strong><h3 id="lazer">R$ 0,00</h3></div>
+    </div>
+
+    <div class="charts" style="margin-top:20px;">
+      <div>
+        <h3 style="text-align:center;">📊 Barras</h3>
+        <canvas id="graficoBarra" width="320" height="240"></canvas>
+      </div>
+      <div>
+        <h3 style="text-align:center;">🥧 Pizza</h3>
+        <canvas id="graficoPizza" width="260" height="260"></canvas>
+      </div>
+    </div>
+    <div id="porcentagens" style="margin-top:18px;"></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Dicas Para VOCÊ</h2>
+    <div id="dicasPessoais"></div>
+  </div>
+
+  <div class="card">
+    <h2>🏦 Onde Guardar</h2>
+    <div class="tip">Poupança: simples, boa para reserva, rende menos.</div>
+    <div class="tip">Banco digital: fácil resgate, ótimo para começar.</div>
+    <div class="tip">Investimentos: podem render mais, mas tem risco. Estude primeiro!</div>
+    <small>Isso é apenas educação financeira.</small>
+  </div>
+
+  <div class="card dark">
+    <h2>🎯 Minha Meta</h2>
+    <div class="row">
+      <div class="col"><label>Valor da meta R$</label><input id="metaValor" type="number" value="14000"></div>
+      <div class="col"><label>Prazo (anos)</label><input id="metaAnos" type="number" value="3"></div>
+      <div class="col"><label>Já guardou R$</label><input id="jaGuardou" type="number" value="0"></div>
+      <div class="col"><label>Rendimento anual %</label><input id="juros" type="number" value="6"></div>
+    </div>
+    <div style="margin-top:12px;">
+      <button class="primary" onclick="calcularMeta()">Calcular Meta</button>
+    </div>
+    <div id="resultMeta" style="margin-top:16px;"></div>
+  </div>
+
+  <div class="card">
+    <button class="danger" onclick="limparAtual()">Limpar Dados Atuais</button>
+  </div>
+
+</div>
+
+<script>
+let gastos = [];
+let perfilAtual = localStorage.getItem('perfilAtual') || '';
+let chartBarra = null;
+let chartPizza = null;
+
+const frases = [
+  "Cada real guardado é um passo mais perto do seu sonho! 💪",
+  "Você não está economizando, está construindo liberdade! 🌟",
+  "Pequenos valores, grandes conquistas! 🚀",
+  "Hoje você cuida do dinheiro, amanhã ele cuida de você! ❤️",
+  "Não desista! Sua meta está mais perto! 🎯",
+  "Economizar também é se amar! 🥰",
+  "Disciplina hoje, tranquilidade amanhã! ✨"
+];
+
+function money(v){
+  return Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+}
+
+function novaFrase(){
+  document.getElementById('fraseMotiv').textContent = frases[Math.floor(Math.random()*frases.length)];
+}
+
+function ativarNotificacao(){
+  if(!("Notification" in window)){
+    document.getElementById('statusNotif').textContent = "Seu navegador não aceita.";
+    return;
+  }
+  Notification.requestPermission().then(perm=>{
+    if(perm === "granted"){
+      document.getElementById('statusNotif').textContent = "✅ Ativado!";
+      new Notification("Parabéns! 💰", { body: "Vamos economizar hoje!" });
+      setTimeout(()=>{
+        new Notification("Lembrete 💛", { body: frases[Math.floor(Math.random()*frases.length)] });
+      }, 20000);
+    } else {
+      document.getElementById('statusNotif').textContent = "Permissão negada.";
+    }
+  });
+}
+
+function salvarSonhos(){
+  const texto = document.getElementById('sonhos').value;
+  localStorage.setItem('sonhos_'+perfilAtual, texto);
+  mostrarSonhos();
+  alert("Sonhos salvos! 🌟");
+}
+
+function mostrarSonhos(){
+  const texto = localStorage.getItem('sonhos_'+perfilAtual) || '';
+  document.getElementById('sonhos').value = texto;
+  document.getElementById('mostrarSonhos').innerHTML = texto ? "<strong>Seus sonhos:</strong><br>"+texto : "Ainda sem sonhos.";
+}
+
+function carregarDados(){
+  if(perfilAtual){
+    const dados = JSON.parse(localStorage.getItem('perfil_'+perfilAtual)) || {};
+    gastos = dados.gastos || [];
+    document.getElementById('nomePerfil').value = perfilAtual;
+    document.getElementById('salario').value = dados.salario || '';
+    document.getElementById('lazerPct').value = dados.lazerPct || 10;
+    document.getElementById('metaValor').value = dados.metaValor || 14000;
+    document.getElementById('metaAnos').value = dados.metaAnos || 3;
+    document.getElementById('jaGuardou').value = dados.jaGuardou || 0;
+    document.getElementById('juros').value = dados.juros || 6;
+    document.getElementById('statusPerfil').textContent = 'Carregado: ' + perfilAtual;
+  }
+  mostrarSonhos();
+  render();
+  calcular();
+  calcularMeta();
+}
+
+function salvarPerfil(){
+  const nome = document.getElementById('nomePerfil').value.trim();
+  if(!nome){ alert('Digite o nome!'); return; }
+  const dados = {
+    salario: document.getElementById('salario').value,
+    lazerPct: document.getElementById('lazerPct').value,
+    gastos: gastos,
+    metaValor: document.getElementById('metaValor').value,
+    metaAnos: document.getElementById('metaAnos').value,
+    jaGuardou: document.getElementById('jaGuardou').value,
+    juros: document.getElementById('juros').value
+  };
+  localStorage.setItem('perfil_'+nome, JSON.stringify(dados));
+  localStorage.setItem('perfilAtual', nome);
+  perfilAtual = nome;
+  document.getElementById('statusPerfil').textContent = 'Salvo: ' + nome;
+  alert('Perfil salvo!');
+}
+
+function carregarPerfil(){
+  const nome = document.getElementById('nomePerfil').value.trim();
+  if(!nome){ alert('Digite o nome!'); return; }
+  if(!localStorage.getItem('perfil_'+nome)){ alert('Não existe!'); return; }
+  localStorage.setItem('perfilAtual', nome);
+  perfilAtual = nome;
+  carregarDados();
+}
+
+function apagarPerfil(){
+  const nome = document.getElementById('nomePerfil').value.trim();
+  if(!nome) return;
+  if(confirm('Apagar '+nome+'?')){
+    localStorage.removeItem('perfil_'+nome);
+    localStorage.removeItem('sonhos_'+nome);
+    localStorage.removeItem('perfilAtual');
+    perfilAtual = '';
+    location.reload();
+  }
+}
+
+function addGasto(){
+  const cat = document.getElementById('categoria').value;
+  const val = parseFloat(document.getElementById('valorGasto').value);
+  if(!val || val <= 0){ alert('Valor inválido!'); return; }
+  gastos.push({cat, val});
+  document.getElementById('valorGasto').value = '';
+  render();
+  calcular();
+}
+
+function addCategoria(){
+  const nome = prompt('Nova categoria:');
+  if(!nome) return;
+  const opt = document.createElement('option');
+  opt.value = nome; opt.textContent = nome;
+  document.getElementById('categoria').appendChild(opt);
+}
+
+function remover(i){
+  gastos.splice(i,1);
+  render();
+  calcular();
+}
+
+function render(){
+  const div = document.getElementById('listaGastos');
+  div.innerHTML = '';
+  gastos.forEach((g,i)=>{
+    div.innerHTML += `<div class="expense"><strong>${g.cat}</strong><span>${money(g.val)}</span><button class="danger" onclick="remover(${i})">X</button></div>`;
+  });
+}
+
+function desenharGraficos(agrupado){
+  const labels = Object.keys(agrupado);
+  const valores = Object.values(agrupado);
+
+  if(chartBarra) chartBarra.destroy();
+  chartBarra = new Chart(document.getElementById('graficoBarra'), {
+    type: 'bar',
+    data: { labels, datasets: [{ label:'Gastos', data:valores, backgroundColor:'#10b981' }] },
+    options: { responsive:true, maintainAspectRatio:false }
+  });
+
+  if(chartPizza) chartPizza.destroy();
+  chartPizza = new Chart(document.getElementById('graficoPizza'), {
+    type: 'pie',
+    data: { labels, datasets: [{ data:valores, backgroundColor:['#10b981','#3b82f6','#f59e0b','#ef4444','#8b5cf6','#ec4899','#14b8a6','#f97316'] }] },
+    options: { responsive:true, maintainAspectRatio:false }
+  });
+}
+
+function calcular(){
+  const salario = parseFloat(document.getElementById('salario').value) || 0;
+  const lazerPct = parseFloat(document.getElementById('lazerPct').value) || 0;
+  const total = gastos.reduce((s,g)=>s+g.val,0);
+  const sobra = salario - total;
+  const lazer = sobra > 0 ? sobra * lazerPct / 100 : 0;
+
+  document.getElementById('entrada').textContent = money(salario);
+  document.getElementById('totalGasto').textContent = money(total);
+  document.getElementById('sobra').textContent = money(sobra);
+  document.getElementById('lazer').textContent = money(lazer);
+
+  const agrupado = {};
+  gastos.forEach(g=>{ agrupado[g.cat] = (agrupado[g.cat]||0)+g.val; });
+  desenharGraficos(agrupado);
+
+  let html = '';
+  Object.keys(agrupado).forEach(cat=>{
+    const v = agrupado[cat];
+    const pct = salario > 0 ? (v/salario*100) : 0;
+    html += `<div><div style="display:flex;justify-content:space-between;"><strong>${cat}</strong><span>${money(v)} - ${pct.toFixed(1)}%</span></div><div class="bar"><div class="fill" style="width:${Math.min(pct,100)}%"></div></div></div>`;
+  });
+  document.getElementById('porcentagens').innerHTML = html;
+
+  let dicas = '';
+  if(salario === 0){
+    dicas += '<div class="alert">Coloque seu salário para eu te ajudar melhor!</div>';
+  }
+  if(sobra < 0){
+    dicas += '<div class="alert">⚠️ Você está gastando mais do que ganha! Corte primeiro os maiores gastos.</div>';
+  } else if(sobra > 0){
+    const guardar = sobra - lazer;
+    dicas += `<div class="tip">Depois do seu lazer, você consegue guardar aproximadamente ${money(guardar)} por mês!</div>`;
+    if(guardar > 0){
+      dicas += '<div class="tip">Separe esse
