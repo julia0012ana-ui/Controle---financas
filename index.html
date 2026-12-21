@@ -2,837 +2,2052 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10152b">
 <title>Finanças Jovem</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#0b1020;color:#f3f5ff}
-header{background:linear-gradient(120deg,#7138d5,#315ddd,#079e91);text-align:center;padding:28px 15px;border-radius:0 0 25px 25px}
+:root{
+--bg:#0b1020;
+--card:#171f37;
+--line:#34415e;
+--text:#f4f6ff;
+--muted:#b6c4df;
+--purple:#a78bfa;
+--green:#4ee3b6;
+--red:#ff829e;
+}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+body.claro{
+--bg:#edf2ff;
+--card:#fff;
+--line:#c5cee2;
+--text:#17223b;
+--muted:#53627d;
+}
+header{
+background:linear-gradient(120deg,#7539d9,#315ddd,#079e91);
+padding:25px 15px;text-align:center;color:white
+}
 header h1{margin:0;font-size:29px}
-header p{color:#e5e7ff}
+header p{margin:8px 0}
 .app{max-width:1050px;margin:auto;padding:15px}
-nav{display:flex;gap:8px;overflow-x:auto;margin:18px 0}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin-bottom:15px}
 button{border:0;border-radius:11px;padding:12px;font-weight:bold;cursor:pointer;font-size:14px}
-nav button{flex:1;min-width:100px;background:#202b49;color:white}
-nav button.ativo{background:#a78bfa;color:#17122b}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a78bfa}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+outline:3px solid var(--purple)
+}
+button:disabled{opacity:.55;cursor:not-allowed}
+nav button{background:#273354;color:white;white-space:nowrap}
+nav button.ativo{background:var(--purple);color:#18122b}
 .tela{display:none}
 .tela.ativa{display:block}
-.card{background:#171f37;border:1px solid #2d3855;border-radius:18px;padding:19px;margin-bottom:15px}
-.card h2{font-size:20px;margin-top:0}
-.resumo,.grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.box{background:#222d49;padding:16px;border-radius:14px;text-align:center}
-.box p{color:#bac7e0;margin:0}
+.card{
+background:var(--card);border:1px solid var(--line);
+border-radius:18px;padding:18px;margin-bottom:15px
+}
+.card h2{margin-top:0;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.box{background:#263451;color:white;padding:17px;border-radius:14px;text-align:center}
+.box small{color:#c4d0eb}
 .box h2{margin:10px 0 0;overflow-wrap:anywhere}
-.verde{color:#51e6b8}
-.vermelho{color:#ff8da8}
+.verde{color:var(--green)}
+.vermelho{color:var(--red)}
 .amarelo{color:#ffd477}
-input,select{width:100%;padding:13px;margin:7px 0 15px;border-radius:10px;border:1px solid #394563;background:#10182e;color:white;font-size:15px}
-label{font-size:14px;color:#c9d3e9}
-.btn{width:100%;background:#9e7bff;color:#130e25;margin:5px 0}
-.azul{background:#315ddd;color:white}
-.perigo{background:#a93852;color:white}
-.linha{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #303a55}
-.linha small{display:block;color:#aebbd7;margin-top:5px}
-.linha button{background:#54283e;color:#ffc0cf;padding:8px}
-.barra{height:13px;background:#303c5b;border-radius:20px;overflow:hidden;margin:12px 0}
-.progresso{height:100%;width:0;background:linear-gradient(90deg,#9e7bff,#44e3bd);transition:width .3s}
-.desafio,.conquista,.meta{background:#202c49;border:1px solid #394665;padding:15px;border-radius:14px;margin-bottom:10px}
-.desafio.concluido,.conquista.concluida{border-color:#44e3bd;background:#173e42}
-.desafio h3,.conquista h3,.meta h3{margin:0 0 8px;font-size:16px}
-.desafio p,.conquista p{color:#bac7e0;font-size:13px;line-height:1.5}
-.bloqueada{opacity:.65}
-.dica{background:#223b48;border-left:5px solid #50e5bd;padding:15px;border-radius:10px;margin:10px 0;line-height:1.5}
-.premio{background:linear-gradient(120deg,#433072,#225a65);border-radius:15px;padding:18px;text-align:center}
-.aviso{color:#aebbd7;font-size:13px;line-height:1.5}
-.nivel{text-align:center;padding:12px}
-.nivel .icone{font-size:50px}
-.grafico{margin:14px 0}
-.grafico small{color:#c9d3e9}
-footer{text-align:center;padding:25px;color:#8b9ab8;font-size:12px}
-@media(max-width:500px){
-.grade{grid-template-columns:1fr}
-.card{padding:15px}
-.box{padding:12px}
-.box h2{font-size:19px}
+input,select,textarea{
+width:100%;padding:12px;margin:7px 0 13px;
+background:var(--bg);color:var(--text);
+border:1px solid var(--line);border-radius:10px;font-size:15px
+}
+textarea{min-height:110px;resize:vertical}
+label{display:block;color:var(--muted);font-size:14px}
+.btn{background:var(--purple);color:#17112c;width:100%;margin:5px 0}
+.azul{background:#4267e7;color:white}
+.verdebtn{background:#0ca87c;color:white}
+.perigo{background:#b93452;color:white}
+.linha{
+display:flex;justify-content:space-between;align-items:center;
+gap:10px;border-bottom:1px solid var(--line);padding:12px 0
+}
+.linha small{display:block;color:var(--muted);margin-top:5px}
+.linha button{background:#743149;color:white;padding:8px}
+.barra{height:13px;background:#344260;border-radius:20px;overflow:hidden;margin:10px 0}
+.fill{
+height:100%;width:0;
+background:linear-gradient(90deg,#9e7bff,#44e3bd);
+transition:width .3s
+}
+.fill.alerta{background:linear-gradient(90deg,#f59e0b,#ef4444)}
+.item{
+background:var(--card);border:1px solid var(--line);
+border-radius:14px;padding:15px;margin:9px 0
+}
+.item.ok{border-color:#31d5a3}
+.item.bloqueado{opacity:.75}
+.item h3{font-size:16px;margin:0 0 8px}
+.item p,.aviso{color:var(--muted);font-size:13px;line-height:1.5}
+.dica{
+background:#203d48;color:#e7fff9;padding:15px;
+border-left:5px solid #50e5bd;border-radius:10px;
+margin:10px 0;line-height:1.5
+}
+.premio{
+background:linear-gradient(120deg,#50338a,#196e75);
+padding:17px;border-radius:14px;text-align:center;color:white
+}
+.oculto{display:none!important}
+.modal{
+position:fixed;inset:0;background:#030713df;z-index:20;
+display:flex;align-items:center;justify-content:center;padding:15px
+}
+.modalbox{
+background:#192440;color:white;border:1px solid #53618a;
+border-radius:22px;padding:25px;width:min(100%,520px);
+max-height:90vh;overflow:auto;text-align:center
+}
+.modalbox h2{color:#d5c4ff}
+.modalbox p{line-height:1.6}
+.modalacoes{display:flex;gap:8px}
+.modalacoes button{flex:1}
+.avatar{font-size:45px;text-align:center}
+.calendario{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.dia{text-align:center;background:#273451;color:white;border-radius:8px;padding:9px 2px;font-size:12px}
+.dia.tem{background:#196b61}
+.dia.cab{background:transparent;color:var(--muted)}
+.comunidade{
+background:linear-gradient(120deg,#174c42,#18785c);
+border-radius:18px;padding:20px;text-align:center;color:white
+}
+.whatsapp{
+display:block;background:#25d366;color:#07351c;
+padding:15px;border-radius:13px;text-decoration:none;
+font-weight:bold;margin-top:15px
+}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+@media(max-width:480px){
+.box{padding:10px}
+.box h2{font-size:18px}
+.card{padding:14px}
 header h1{font-size:25px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
 <h1>⚡ Finanças Jovem</h1>
 <p>Seu dinheiro. Suas regras. Seu futuro.</p>
-<p>🚀 Transforme seus sonhos em conquistas!</p>
+<p>🚀 Aprenda, economize e conquiste!</p>
 </header>
 
 <div class="app">
+
 <nav>
-<button class="ativo" onclick="mudarTela('inicio',this)">🏠 Início</button>
-<button onclick="mudarTela('gastos',this)">💸 Gastos</button>
-<button onclick="mudarTela('metas',this)">🎯 Metas</button>
-<button onclick="mudarTela('perfil',this)">👤 Perfil</button>
+<button class="ativo" data-tela="inicio">🏠 Início</button>
+<button data-tela="gastos">💸 Gastos</button>
+<button data-tela="limites">💰 Limites</button>
+<button data-tela="metas">🎯 Metas</button>
+<button data-tela="desafios">🏆 Desafios</button>
+<button data-tela="aprender">🎓 Aprender</button>
+<button data-tela="loja">🛍️ Loja</button>
+<button data-tela="futuro">🌎 Meu Futuro</button>
+<button data-tela="perfil">👤 Perfil</button>
 </nav>
 
+<!-- INÍCIO -->
 <section id="inicio" class="tela ativa">
-<div class="card">
-<h2 id="boasVindas">👋 Olá! Bora cuidar da grana?</h2>
-<p>Pequenas escolhas hoje, grandes conquistas amanhã! 💜</p>
-</div>
 
 <div class="card">
-<label for="mes">📅 Mês de referência</label>
-<input type="month" id="mes" onchange="atualizar()">
+<h2 id="saudacao">👋 Bem-vindo!</h2>
+<div class="avatar" id="finny">🐾</div>
+<div class="dica" id="falaFinny"></div>
+<label>Mês de referência</label>
+<input type="month" id="mes">
 </div>
 
-<div class="resumo">
-<div class="box"><p>💚 Ganhos</p><h2 class="verde" id="ganhos">R$ 0,00</h2></div>
-<div class="box"><p>💗 Despesas</p><h2 class="vermelho" id="despesas">R$ 0,00</h2></div>
-<div class="box"><p>✨ Saldo</p><h2 id="saldo">R$ 0,00</h2></div>
-<div class="box"><p>🎮 Lazer</p><h2 class="amarelo" id="lazer">R$ 0,00</h2></div>
+<div class="grid">
+<div class="box">
+<small>💚 Ganhos</small>
+<h2 class="verde" id="totalGanhos">R$ 0,00</h2>
+</div>
+<div class="box">
+<small>💗 Despesas</small>
+<h2 class="vermelho" id="totalGastos">R$ 0,00</h2>
+</div>
+<div class="box">
+<small>✨ Saldo</small>
+<h2 id="saldo">R$ 0,00</h2>
+</div>
+<div class="box">
+<small>🪙 Moedas</small>
+<h2 class="amarelo" id="moedasInicio">0</h2>
+</div>
 </div>
 
 <div class="card" style="margin-top:15px">
-<h2>📊 Para onde foi seu dinheiro?</h2>
-<div id="graficoGastos"></div>
+<h2>📊 Para onde foi meu dinheiro?</h2>
+<div id="grafico"></div>
+<h3>🔥 Três maiores gastos</h3>
+<div id="maioresGastos"></div>
 </div>
 
 <div class="card">
-<h2>🏁 Desafios financeiros</h2>
-<p class="aviso">Complete missões para ganhar conquistas e XP.</p>
-<div class="grade" id="listaDesafios"></div>
+<h2>📈 Minha evolução financeira</h2>
+<div id="evolucao"></div>
 </div>
 
 <div class="card">
-<h2>🗓️ Desafio semanal</h2>
-<h3>🔥 Missão: Organização Financeira</h3>
-<p>Registre movimentações em três dias diferentes da semana.</p>
-<p class="aviso" id="periodoSemana"></p>
-<div class="barra"><div class="progresso" id="barraSemanal"></div></div>
-<p id="progressoSemanal"></p>
-<div class="premio" id="premioSemanal"></div>
-<p class="aviso">A missão reinicia toda segunda-feira. As medalhas anteriores permanecem salvas.</p>
+<h2>📅 Calendário financeiro</h2>
+<div id="calendario" class="calendario"></div>
 </div>
 
 <div class="card">
-<h2>🌟 Seu nível</h2>
-<div class="nivel">
-<div class="icone" id="iconeNivel">🌱</div>
-<h2 id="nomeNivel">Iniciante</h2>
-<p id="xpTotal">0 XP</p>
-<div class="barra"><div class="progresso" id="barraNivel"></div></div>
-<p id="proximoNivel"></p>
-</div>
+<h2>🤖 Assistente financeiro</h2>
+<div class="dica" id="assistente"></div>
 </div>
 
 <div class="card">
-<h2>🏆 Minhas conquistas</h2>
-<div id="listaConquistas"></div>
+<h2>🧮 Simulador de compras</h2>
+<p class="aviso">Descubra como uma compra afetaria seu saldo, sem registrá-la.</p>
+<label>Valor da compra</label>
+<input id="simValor" type="number" min="0.01" step="0.01">
+<button class="btn" onclick="simular()">Simular compra</button>
+<div id="resultadoSimulacao"></div>
 </div>
 
 <div class="card">
 <h2>💡 Dicas para adolescentes</h2>
-<div class="dica">🎧 <b>Espere 24 horas:</b> pense antes de comprar por impulso.</div>
-<div class="dica">📱 <b>Revise assinaturas:</b> cancele serviços que não utiliza.</div>
-<div class="dica">🍿 <b>Planeje seus rolês:</b> defina um limite antes de sair.</div>
-<div class="dica">🎯 <b>Guarde aos poucos:</b> até R$ 5 por semana ajudam.</div>
-<div class="dica">🧠 <b>Compare preços:</b> pesquise antes de comprar.</div>
-<div class="dica">🔒 <b>Proteja seus dados:</b> nunca compartilhe senhas bancárias.</div>
+<div class="dica" id="dicaDia"></div>
+<button class="btn azul" onclick="novaDica()">✨ Outra dica</button>
 </div>
 
-<div class="card">
-<h2>🧠 Dica personalizada</h2>
-<div class="dica" id="dicaPessoal"></div>
+<div class="comunidade">
+<h2>💬 Nossa Comunidade</h2>
+<p>Faça parte da comunidade Finanças Jovem!</p>
+<p>Compartilhe ideias, tire dúvidas e acompanhe as novidades do projeto.</p>
+<a class="whatsapp"
+href="https://chat.whatsapp.com/FO6D6CGg5nXCZNz3myDkK8?s=cl&amp;p=a&amp;iam=2"
+target="_blank" rel="noopener noreferrer">
+💚 Entrar no grupo do WhatsApp
+</a>
+<p style="font-size:12px">Ao entrar, outros participantes poderão visualizar informações do seu perfil do WhatsApp conforme suas configurações de privacidade.</p>
 </div>
+
 </section>
 
+<!-- GASTOS -->
 <section id="gastos" class="tela">
+
 <div class="card">
-<h2>💸 Registrar movimentação</h2>
-<form id="formMovimento">
-<label for="tipo">Tipo</label>
-<select id="tipo" onchange="atualizarCategorias()">
+<h2>💸 Nova movimentação</h2>
+<form id="formGasto">
+<label>Tipo</label>
+<select id="tipo">
 <option value="despesa">💗 Despesa</option>
 <option value="ganho">💚 Ganho</option>
 </select>
-<label for="categoria">Categoria</label>
+<label>Categoria</label>
 <select id="categoria"></select>
-<label for="descricao">Descrição</label>
-<input id="descricao" maxlength="80" placeholder="Ex.: Lanche na escola" required>
-<label for="valor">Valor (R$)</label>
-<input id="valor" type="number" min="0.01" step="0.01" placeholder="Ex.: 25.50" required>
-<label for="data">Data</label>
+<label>Descrição</label>
+<input id="descricao" maxlength="80" required placeholder="Ex.: Cinema">
+<label>Valor (R$)</label>
+<input id="valor" type="number" min="0.01" step="0.01" required>
+<label>Data</label>
 <input id="data" type="date" required>
-<button class="btn" type="submit">➕ Adicionar movimentação</button>
+<button class="btn verdebtn" type="submit">➕ Adicionar movimentação</button>
 </form>
 </div>
+
 <div class="card">
-<h2>📋 Histórico do mês</h2>
-<div id="listaMovimentos"></div>
+<h2>📋 Movimentações do mês</h2>
+<div id="listaGastos"></div>
 <button class="btn azul" onclick="exportarCSV()">📥 Baixar relatório CSV</button>
+</div>
+
+<div class="card">
+<h2>💳 Compras parceladas</h2>
+<form id="formParcela">
+<label>Descrição</label>
+<input id="parcelaNome" maxlength="80" required>
+<label>Categoria</label>
+<select id="parcelaCategoria"></select>
+<label>Valor total</label>
+<input id="parcelaValor" type="number" min="0.01" step="0.01" required>
+<label>Número de parcelas</label>
+<input id="parcelaQtd" type="number" min="2" max="36" required>
+<label>Primeiro vencimento</label>
+<input id="parcelaData" type="date" required>
+<button class="btn" type="submit">Registrar parcelas</button>
+</form>
+</div>
+
+<div class="card">
+<h2>📆 Calendário de pagamentos</h2>
+<p class="aviso">Acompanhe as parcelas e contas registradas para os próximos 30 dias.</p>
+<div id="vencimentos"></div>
+</div>
+
+<div class="card">
+<h2>🧾 Comprovante virtual</h2>
+<p class="aviso">Selecione uma movimentação do histórico para visualizar seu comprovante.</p>
+<div id="comprovante"></div>
+</div>
+
+</section>
+
+<!-- LIMITES -->
+<section id="limites" class="tela">
+<div class="card">
+<h2>💰 Meus limites mensais</h2>
+<p class="aviso">Defina quanto pode gastar. O site avisa quando ultrapassar o limite, mas não bloqueia o registro.</p>
+<label>Categoria</label>
+<select id="categoriaLimite"></select>
+<label>Limite mensal (R$)</label>
+<input id="valorLimite" type="number" min="0" step="0.01">
+<button class="btn" onclick="salvarLimite()">💾 Salvar limite</button>
+</div>
+<div class="card">
+<h2>📊 Acompanhamento</h2>
+<div id="listaLimites"></div>
 </div>
 </section>
 
+<!-- METAS -->
 <section id="metas" class="tela">
 <div class="card">
 <h2>🎯 Criar uma meta</h2>
 <form id="formMeta">
-<label for="nomeMeta">Nome do sonho</label>
-<input id="nomeMeta" maxlength="60" placeholder="Ex.: Comprar um notebook" required>
-<label for="valorMeta">Valor da meta (R$)</label>
-<input id="valorMeta" type="number" min="0.01" step="0.01" required>
-<label for="guardadoMeta">Quanto já guardou? (R$)</label>
-<input id="guardadoMeta" type="number" min="0" step="0.01" value="0" required>
+<label>Nome do sonho</label>
+<input id="metaNome" maxlength="60" required placeholder="Ex.: Notebook">
+<label>Valor desejado</label>
+<input id="metaValor" type="number" min="0.01" step="0.01" required>
+<label>Já guardou</label>
+<input id="metaGuardado" type="number" min="0" step="0.01" value="0" required>
 <button class="btn" type="submit">🚀 Criar meta</button>
 </form>
 </div>
+
 <div class="card">
-<h2>🏆 Meus sonhos</h2>
+<h2>🐷 Meus cofrinhos</h2>
 <div id="listaMetas"></div>
-<p class="aviso">O dinheiro das metas é acompanhado separadamente. Adicionar valor a uma meta não cria automaticamente uma despesa.</p>
+</div>
+
+<div class="card">
+<h2>🏦 Reserva de emergência</h2>
+<p class="aviso">Separe dinheiro para imprevistos. O valor é apenas um registro virtual.</p>
+<label>Objetivo da reserva (R$)</label>
+<input id="reservaAlvo" type="number" min="0.01" step="0.01">
+<button class="btn" onclick="salvarReserva()">Salvar objetivo</button>
+<div id="reservaStatus"></div>
+<button class="btn verdebtn" onclick="adicionarReserva()">💚 Adicionar à reserva</button>
 </div>
 </section>
 
+<!-- DESAFIOS -->
+<section id="desafios" class="tela">
+
+<div class="card">
+<h2>🌟 Seu nível</h2>
+<div class="avatar" id="nivelIcone">🌱</div>
+<h2 id="nivelNome" style="text-align:center">Iniciante</h2>
+<p id="nivelXP" style="text-align:center"></p>
+<div class="barra"><div class="fill" id="barraNivel"></div></div>
+<p id="proximoNivel" class="aviso"></p>
+</div>
+
+<div class="card">
+<h2>🐷 Desafios de economia</h2>
+<div id="desafiosEconomia"></div>
+</div>
+
+<div class="card">
+<h2>🔥 Sequência de atividade</h2>
+<p id="sequencia"></p>
+</div>
+
+<div class="card">
+<h2>🗓️ Desafio semanal</h2>
+<p>Registre movimentações em três dias diferentes da semana.</p>
+<p id="semanaPeriodo" class="aviso"></p>
+<div class="barra"><div class="fill" id="barraSemana"></div></div>
+<p id="semanaProgresso"></p>
+<div class="premio" id="premioSemana"></div>
+</div>
+
+<div class="card">
+<h2>🌿 Missão sem gastar</h2>
+<p>Registre um dia sem despesas desnecessárias.</p>
+<label>Data da missão</label>
+<input id="diaSemGastar" type="date">
+<button class="btn" onclick="concluirDiaSemGastar()">✅ Concluir missão</button>
+<div id="historicoSemGastar"></div>
+</div>
+
+<div class="card">
+<h2>📆 Desafio dos 30 dias</h2>
+<p>Registre até 30 dias em que conseguiu separar dinheiro.</p>
+<label>Valor guardado hoje (R$)</label>
+<input id="valor30" type="number" min="0.01" step="0.01">
+<button class="btn" onclick="registrar30()">🐷 Registrar economia de hoje</button>
+<div id="progresso30"></div>
+</div>
+
+<div class="card">
+<h2>🎁 Presente surpresa</h2>
+<p>Complete três conquistas para abrir seu primeiro presente!</p>
+<button class="btn" id="botaoPresente" onclick="abrirPresente()">🎁 Abrir presente</button>
+<p id="statusPresente"></p>
+</div>
+
+<div class="card">
+<h2>🏅 Conquistas</h2>
+<div id="listaConquistas"></div>
+</div>
+
+<div class="card">
+<h2>🎮 Quiz financeiro</h2>
+<div id="quiz"></div>
+</div>
+
+<div class="card">
+<h2>✅ Verdadeiro ou falso</h2>
+<div id="verdadeiroFalso"></div>
+</div>
+
+</section>
+
+<!-- APRENDER -->
+<section id="aprender" class="tela">
+<div class="card">
+<h2>🎓 Academia Financeira</h2>
+<p>Aprenda educação financeira com pequenas aulas e exercícios.</p>
+<p class="aviso">Os vídeos continuam desativados até selecionarmos conteúdos confiáveis.</p>
+<div id="listaAulas"></div>
+</div>
+</section>
+
+<!-- LOJA -->
+<section id="loja" class="tela">
+<div class="card">
+<h2>🛍️ Loja de recompensas</h2>
+<p>🪙 Moedas disponíveis: <strong id="moedasLoja">0</strong></p>
+<p class="aviso">Os itens ficam bloqueados até serem comprados com moedas virtuais.</p>
+<div id="itensLoja"></div>
+</div>
+</section>
+
+<!-- MEU FUTURO -->
+<section id="futuro" class="tela">
+
+<div class="card">
+<h2>💭 Minha lista de desejos</h2>
+<form id="formDesejo">
+<label>O que você deseja comprar?</label>
+<input id="desejoNome" maxlength="70" required placeholder="Ex.: Fone de ouvido">
+<label>Preço estimado</label>
+<input id="desejoValor" type="number" min="0.01" step="0.01" required>
+<label>Prioridade</label>
+<select id="desejoPrioridade">
+<option>Alta</option>
+<option>Média</option>
+<option>Baixa</option>
+</select>
+<button class="btn" type="submit">💜 Adicionar desejo</button>
+</form>
+<div id="listaDesejos"></div>
+</div>
+
+<div class="card">
+<h2>💌 Carta para meu futuro</h2>
+<p>Escreva uma mensagem para lembrar dos seus objetivos.</p>
+<textarea id="carta" maxlength="2000" placeholder="Querido eu do futuro..."></textarea>
+<button class="btn" onclick="salvarCarta()">💾 Salvar carta</button>
+<button class="btn azul" onclick="mostrarCarta()">💌 Ler minha carta</button>
+<div id="cartaExibida"></div>
+</div>
+
+<div class="card">
+<h2>🌎 Minha jornada</h2>
+<div id="jornada"></div>
+</div>
+
+</section>
+
+<!-- PERFIL -->
 <section id="perfil" class="tela">
 <div class="card">
 <h2>👤 Meu perfil</h2>
 <form id="formPerfil">
-<label for="nome">Seu nome</label>
-<input id="nome" maxlength="35" placeholder="Ex.: Ana Júlia">
-<label for="porcentagemLazer">Porcentagem para lazer (%)</label>
-<input id="porcentagemLazer" type="number" min="0" max="100" step="1" value="10" required>
+<label>Seu nome</label>
+<input id="nome" maxlength="35" placeholder="Seu nome">
 <button class="btn" type="submit">💾 Salvar perfil</button>
 </form>
 </div>
+
 <div class="card">
-<h2>💾 Seus dados</h2>
-<p class="aviso">Os dados ficam salvos somente neste navegador. Não há login nem sincronização entre aparelhos.</p>
-<button class="btn azul" onclick="exportarBackup()">📦 Exportar backup</button>
-<button class="btn" onclick="document.getElementById('arquivoBackup').click()">📂 Importar backup</button>
-<input type="file" id="arquivoBackup" accept=".json,application/json" style="display:none" onchange="importarBackup(event)">
-<button class="btn perigo" onclick="apagarTudo()">🗑️ Apagar todos os dados</button>
-</div>
-</section>
+<h2>🎨 Personalização</h2>
+<p id="avatarAtual"></p>
+<button class="btn" onclick="trocarTema()">🌓 Alternar tema</button>
+<p class="aviso">O tema claro precisa ser comprado na loja.</p>
 </div>
 
-<footer>💜 Finanças Jovem<br>Aprender a cuidar do dinheiro também pode ser divertido!</footer>
+<div class="card">
+<h2>❔ Tutorial</h2>
+<button class="btn azul" onclick="abrirTutorial()">🚀 Ver tutorial novamente</button>
+</div>
+
+<div class="card">
+<h2>💾 Seus dados</h2>
+<p class="aviso">As informações são salvas neste navegador. Não há login online nem sincronização.</p>
+<button class="btn azul" onclick="exportarBackup()">📦 Exportar backup</button>
+<button class="btn" onclick="document.getElementById('arquivoBackup').click()">📂 Importar backup</button>
+<input id="arquivoBackup" type="file" accept=".json,application/json" style="display:none">
+<button class="btn perigo" onclick="apagarTudo()">🗑️ Apagar tudo</button>
+</div>
+</section>
+
+</div>
+
+<!-- TUTORIAL -->
+<div id="tutorial" class="modal oculto" role="dialog" aria-modal="true">
+<div class="modalbox">
+<h2 id="tutorialTitulo"></h2>
+<p id="tutorialTexto"></p>
+<p id="tutorialPasso"></p>
+<div class="barra"><div class="fill" id="tutorialBarra"></div></div>
+<div class="modalacoes">
+<button class="btn azul" onclick="fecharTutorial()">Pular</button>
+<button class="btn" id="tutorialBotao" onclick="proximoTutorial()">Próximo ➡️</button>
+</div>
+</div>
+</div>
+
+<footer>
+💜 Finanças Jovem<br>
+Seu dinheiro, seus sonhos, seu futuro!
+</footer>
 
 <script>
 "use strict";
 
-const CHAVE = "financasJovemCompletoV1";
+const KEY="financasJovemCompleto2026";
+const $=id=>document.getElementById(id);
+const money=n=>Number(n).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 
-function dadosIniciais(){
-  return {nome:"",lazerPct:10,movimentos:[],metas:[],premios:[]};
-}
-
-let dados = dadosIniciais();
-
-const categorias = {
-  despesa:["🍔 Alimentação","🎮 Games","🎬 Lazer","🚌 Transporte","📚 Estudos","🛍️ Compras","📱 Assinaturas","🏠 Casa","💊 Saúde","✨ Outros"],
-  ganho:["💰 Mesada","💼 Trabalho","🎁 Presente","🛒 Vendas","✨ Outros"]
-};
-
-const niveis = [
-  {xp:0,nome:"Iniciante",icone:"🌱"},
-  {xp:50,nome:"Explorador",icone:"🧭"},
-  {xp:120,nome:"Estrategista",icone:"⚡"},
-  {xp:220,nome:"Guardião da Grana",icone:"🛡️"},
-  {xp:400,nome:"Mestre das Finanças",icone:"👑"}
+const categoriasDespesa=[
+"🍔 Alimentação","🎮 Jogos","🎬 Lazer","🚌 Transporte",
+"📚 Estudos","🛍️ Compras","📱 Assinaturas",
+"🏠 Casa","💊 Saúde","✨ Outros"
 ];
 
-const $ = id => document.getElementById(id);
+const categoriasGanho=[
+"💰 Mesada","💼 Trabalho","🎁 Presente","🛒 Vendas","✨ Outros"
+];
 
-function dinheiro(v){
-  return Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const niveis=[
+{xp:0,nome:"Iniciante",icone:"🌱"},
+{xp:50,nome:"Explorador",icone:"🧭"},
+{xp:120,nome:"Estrategista",icone:"⚡"},
+{xp:220,nome:"Guardião da Grana",icone:"🛡️"},
+{xp:400,nome:"Mestre das Finanças",icone:"👑"}
+];
+
+const desafiosEconomia=[
+{valor:20,xp:20,nome:"🌱 Primeiro Cofrinho"},
+{valor:50,xp:40,nome:"🐷 Poupador Iniciante"},
+{valor:100,xp:70,nome:"💎 Guardião dos Sonhos"},
+{valor:200,xp:120,nome:"👑 Mestre da Economia"}
+];
+
+const perguntas=[
+{p:"Qual atitude ajuda a economizar?",o:["Gastar tudo","Guardar uma parte","Comprar por impulso"],c:1},
+{p:"O que é orçamento?",o:["Planejar ganhos e gastos","Comprar tudo","Ter cartão"],c:0},
+{p:"Como evitar dívidas?",o:["Ignorar contas","Gastar sem limite","Acompanhar despesas"],c:2},
+{p:"Antes de comprar algo caro, você deve:",o:["Comparar preços","Comprar imediatamente","Ignorar o valor"],c:0},
+{p:"O que são juros?",o:["Um salário","Valor cobrado ou recebido pelo uso do dinheiro","Um tipo de lazer"],c:1}
+];
+
+const perguntasVF=[
+{p:"Guardar dinheiro só é possível para quem ganha muito.",r:false},
+{p:"Anotar despesas ajuda a controlar o orçamento.",r:true},
+{p:"Comprar parcelado significa que o produto ficou mais barato.",r:false},
+{p:"Comparar preços pode ajudar a economizar.",r:true},
+{p:"Uma reserva financeira pode ajudar em imprevistos.",r:true}
+];
+
+const aulas=[
+{titulo:"💰 Educação financeira",texto:"Educação financeira é aprender a organizar ganhos, despesas e objetivos. O primeiro passo é saber quanto entra e quanto sai."},
+{titulo:"🐷 Como economizar",texto:"Economizar significa separar parte do dinheiro para o futuro. Comece com um valor possível e mantenha a regularidade."},
+{titulo:"🧘 Paz financeira",texto:"Ter paz financeira envolve planejamento, evitar dívidas desnecessárias e compreender seus limites."},
+{titulo:"💳 Cartão de crédito",texto:"O cartão permite comprar agora e pagar depois. A fatura precisa ser planejada, pois atrasos podem gerar juros."},
+{titulo:"🛍️ Consumo consciente",texto:"Antes de comprar, compare preços e pergunte se o produto realmente atende a uma necessidade."},
+{titulo:"🎯 Planejamento",texto:"Uma meta financeira deve ter um objetivo, um valor e um plano para juntar dinheiro."}
+];
+
+const produtos=[
+{id:"tema",nome:"🎨 Tema claro",preco:100},
+{id:"avatar",nome:"🐱 Avatar gatinho",preco:150},
+{id:"vip",nome:"👑 Título VIP",preco:250},
+{id:"diamante",nome:"💎 Título Diamante",preco:500}
+];
+
+const dicas=[
+"💡 Espere 24 horas antes de fazer uma compra por impulso.",
+"🐷 Guardar R$ 5 por semana já é um começo.",
+"🎮 Definir um limite para jogos ajuda a controlar despesas.",
+"📊 Anotar gastos ajuda a entender para onde o dinheiro vai.",
+"💳 Compras parceladas comprometem os próximos meses.",
+"🧘 Paz financeira começa com organização.",
+"🛍️ Compare preços antes de comprar.",
+"🔒 Nunca compartilhe suas senhas bancárias."
+];
+
+function estadoInicial(){
+return {
+nome:"",
+mov:[],
+metas:[],
+limites:{},
+premios:[],
+economiaPremiada:[],
+quiz:[],
+vf:[],
+aulas:[],
+compras:[],
+moedasGastas:0,
+reserva:{alvo:200,guardado:0},
+desejos:[],
+carta:"",
+diasSemGastar:[],
+desafio30:[],
+presente:false,
+tutorial:false,
+tema:"escuro"
+};
 }
 
-function dataLocal(d=new Date()){
-  return [
-    d.getFullYear(),
-    String(d.getMonth()+1).padStart(2,"0"),
-    String(d.getDate()).padStart(2,"0")
-  ].join("-");
-}
+let db=estadoInicial();
 
-function idNovo(){
-  return Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+function carregar(){
+try{
+const salvo=JSON.parse(localStorage.getItem(KEY));
+if(salvo&&typeof salvo==="object")db={...estadoInicial(),...salvo};
+}catch(e){}
+for(const k of [
+"mov","metas","premios","economiaPremiada","quiz",
+"vf","aulas","compras","desejos","diasSemGastar","desafio30"
+]){
+if(!Array.isArray(db[k]))db[k]=[];
 }
-
-function criar(tag,texto,classe){
-  const e=document.createElement(tag);
-  if(texto!==undefined)e.textContent=texto;
-  if(classe)e.className=classe;
-  return e;
-}
-
-function valorValido(v,zero=false){
-  if(v==="" || v===null || v===undefined)return null;
-  const n=Number(v);
-  if(!Number.isFinite(n)||n>=10000000000)return null;
-  if(zero?n<0:n<=0)return null;
-  const arredondado=Math.round(n*100)/100;
-  if(!zero&&arredondado<=0)return null;
-  return arredondado;
+if(!db.limites||typeof db.limites!=="object")db.limites={};
+if(!db.reserva||typeof db.reserva!=="object")db.reserva={alvo:200,guardado:0};
 }
 
 function salvar(){
-  try{
-    localStorage.setItem(CHAVE,JSON.stringify(dados));
-    return true;
-  }catch(e){
-    alert("Não foi possível salvar neste navegador.");
-    return false;
-  }
+try{
+localStorage.setItem(KEY,JSON.stringify(db));
+return true;
+}catch(e){
+alert("Não foi possível salvar os dados neste navegador.");
+return false;
+}
 }
 
-function carregar(){
-  try{
-    const d=JSON.parse(localStorage.getItem(CHAVE));
-    if(d&&typeof d==="object"){
-      dados={...dadosIniciais(),...d};
-    }
-  }catch(e){
-    console.warn("Dados locais não puderam ser lidos.");
-  }
-  if(!Array.isArray(dados.movimentos))dados.movimentos=[];
-  if(!Array.isArray(dados.metas))dados.metas=[];
-  if(!Array.isArray(dados.premios))dados.premios=[];
+function hoje(){
+const d=new Date();
+return [
+d.getFullYear(),
+String(d.getMonth()+1).padStart(2,"0"),
+String(d.getDate()).padStart(2,"0")
+].join("-");
 }
 
-function mudarTela(nome,botao){
-  document.querySelectorAll(".tela").forEach(t=>t.classList.remove("ativa"));
-  $(nome).classList.add("ativa");
-  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("ativo"));
-  botao.classList.add("ativo");
-  atualizar();
+function novoId(){
+return Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+}
+
+function valido(v,zero=false){
+if(v===""||v===null||v===undefined)return null;
+const n=Number(v);
+if(!Number.isFinite(n)||n>=1e10||n<0||(!zero&&n<=0))return null;
+const r=Math.round(n*100)/100;
+return !zero&&r<=0?null:r;
+}
+
+function criar(tag,texto,classe){
+const e=document.createElement(tag);
+if(texto!==undefined)e.textContent=texto;
+if(classe)e.className=classe;
+return e;
+}
+
+function barra(p,alerta=false){
+const b=criar("div",undefined,"barra");
+const f=criar("div",undefined,"fill"+(alerta?" alerta":""));
+f.style.width=Math.max(0,Math.min(100,p))+"%";
+b.append(f);
+return b;
+}
+
+function vazio(c,texto){
+c.replaceChildren(criar("p",texto,"aviso"));
+}
+
+function preencherSelect(select,lista){
+select.replaceChildren();
+lista.forEach(x=>{
+const o=criar("option",x);
+o.value=x;
+select.append(o);
+});
 }
 
 function atualizarCategorias(){
-  const select=$("categoria");
-  select.replaceChildren();
-  categorias[$("tipo").value].forEach(c=>{
-    const o=criar("option",c);
-    o.value=c;
-    select.appendChild(o);
-  });
+preencherSelect(
+$("categoria"),
+$("tipo").value==="ganho"?categoriasGanho:categoriasDespesa
+);
 }
 
-function movimentosMes(){
-  return dados.movimentos
-    .filter(m=>m.data.slice(0,7)===$("mes").value)
-    .sort((a,b)=>b.data.localeCompare(a.data));
+function mudarTela(nome){
+document.querySelectorAll(".tela").forEach(t=>{
+t.classList.toggle("ativa",t.id===nome);
+});
+document.querySelectorAll("[data-tela]").forEach(b=>{
+b.classList.toggle("ativo",b.dataset.tela===nome);
+});
+atualizar();
+window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function totalTipo(lista,tipo){
-  return lista.filter(m=>m.tipo===tipo).reduce((s,m)=>s+Number(m.valor),0);
+document.querySelectorAll("[data-tela]").forEach(b=>{
+b.addEventListener("click",()=>mudarTela(b.dataset.tela));
+});
+
+function mesMov(){
+return db.mov
+.filter(x=>x.data.slice(0,7)===$("mes").value)
+.sort((a,b)=>b.data.localeCompare(a.data));
 }
 
-function adicionarMovimento(e){
-  e.preventDefault();
-  const tipo=$("tipo").value;
-  const categoria=$("categoria").value;
-  const descricao=$("descricao").value.trim();
-  const valor=valorValido($("valor").value);
-  const data=$("data").value;
-
-  if(!descricao||valor===null||!data||!categorias[tipo].includes(categoria)){
-    alert("Confira os dados da movimentação.");
-    return;
-  }
-
-  const registro={id:idNovo(),tipo,categoria,descricao,valor,data};
-  dados.movimentos.push(registro);
-
-  if(!salvar()){
-    dados.movimentos.pop();
-    return;
-  }
-
-  $("formMovimento").reset();
-  $("data").value=dataLocal();
-  $("mes").value=data.slice(0,7);
-  atualizarCategorias();
-  atualizar();
-  alert("✅ Movimentação adicionada e totais atualizados!");
+function total(lista,tipo){
+return lista.filter(x=>x.tipo===tipo)
+.reduce((s,x)=>s+Number(x.valor),0);
 }
 
-function excluirMovimento(id){
-  if(!confirm("Excluir esta movimentação?"))return;
-  dados.movimentos=dados.movimentos.filter(m=>m.id!==id);
-  salvar();
-  atualizar();
+function gastoCategoria(cat,mes){
+return db.mov.filter(x=>
+x.tipo==="despesa"&&
+x.categoria===cat&&
+x.data.slice(0,7)===mes
+).reduce((s,x)=>s+Number(x.valor),0);
 }
 
-function mostrarMovimentos(lista){
-  const caixa=$("listaMovimentos");
-  caixa.replaceChildren();
-
-  if(!lista.length){
-    caixa.appendChild(criar("p","Nenhuma movimentação neste mês.","aviso"));
-    return;
-  }
-
-  lista.forEach(m=>{
-    const linha=criar("div",undefined,"linha");
-    const info=criar("div");
-    info.append(
-      criar("strong",m.descricao),
-      criar("small",m.categoria+" • "+m.data.split("-").reverse().join("/"))
-    );
-
-    const lado=criar("div");
-    lado.style.textAlign="right";
-    lado.appendChild(criar(
-      "strong",
-      (m.tipo==="ganho"?"+ ":"- ")+dinheiro(m.valor),
-      m.tipo==="ganho"?"verde":"vermelho"
-    ));
-
-    const excluir=criar("button","Excluir");
-    excluir.onclick=()=>excluirMovimento(m.id);
-    lado.appendChild(excluir);
-    linha.append(info,lado);
-    caixa.appendChild(linha);
-  });
+function verificarLimite(cat,valor,data){
+const limite=db.limites[cat];
+if(limite===undefined)return "";
+const novo=gastoCategoria(cat,data.slice(0,7))+valor;
+if(novo>Number(limite)){
+return "🚨 Limite ultrapassado!\n"+
+"Categoria: "+cat+"\n"+
+"Limite: "+money(limite)+"\n"+
+"Total após o gasto: "+money(novo)+"\n"+
+"Excesso: "+money(novo-limite);
+}
+return "";
 }
 
-function mostrarGrafico(lista,total){
-  const caixa=$("graficoGastos");
-  caixa.replaceChildren();
-  const grupos={};
+function registrar(e){
+e.preventDefault();
 
-  lista.filter(m=>m.tipo==="despesa").forEach(m=>{
-    grupos[m.categoria]=(grupos[m.categoria]||0)+m.valor;
-  });
+const tipo=$("tipo").value;
+const categoria=$("categoria").value;
+const descricao=$("descricao").value.trim();
+const valor=valido($("valor").value);
+const data=$("data").value;
 
-  const itens=Object.entries(grupos).sort((a,b)=>b[1]-a[1]);
-
-  if(!itens.length){
-    caixa.appendChild(criar("p","Registre uma despesa para visualizar o gráfico.","aviso"));
-    return;
-  }
-
-  itens.forEach(([categoria,valor])=>{
-    const p=total>0?valor/total*100:0;
-    const div=criar("div",undefined,"grafico");
-    div.appendChild(criar("small",categoria+" • "+dinheiro(valor)+" • "+p.toFixed(1)+"%"));
-
-    const barra=criar("div",undefined,"barra");
-    const preenchimento=criar("div",undefined,"progresso");
-    preenchimento.style.width=p+"%";
-    barra.appendChild(preenchimento);
-    div.appendChild(barra);
-    caixa.appendChild(div);
-  });
+if(!descricao||valor===null||!data){
+alert("Confira os dados.");return;
 }
 
-function atualizarResumo(lista){
-  const ganhos=totalTipo(lista,"ganho");
-  const gastos=totalTipo(lista,"despesa");
-  const saldo=ganhos-gastos;
-  const lazerGasto=lista
-    .filter(m=>m.tipo==="despesa"&&m.categoria==="🎬 Lazer")
-    .reduce((s,m)=>s+m.valor,0);
+const aviso=tipo==="despesa"?
+verificarLimite(categoria,valor,data):"";
 
-  const lazer=Math.max(0,ganhos*Number(dados.lazerPct)/100-lazerGasto);
+const registro={
+id:novoId(),tipo,categoria,descricao,valor,data
+};
 
-  $("ganhos").textContent=dinheiro(ganhos);
-  $("despesas").textContent=dinheiro(gastos);
-  $("saldo").textContent=dinheiro(saldo);
-  $("saldo").className=saldo<0?"vermelho":"verde";
-  $("lazer").textContent=dinheiro(lazer);
+db.mov.push(registro);
 
-  $("boasVindas").textContent=dados.nome
-    ?"👋 Olá, "+dados.nome+"! Bora cuidar da grana?"
-    :"👋 Olá! Bora cuidar da grana?";
-
-  $("dicaPessoal").textContent=ganhos===0
-    ?"Registre sua mesada, salário ou outros ganhos para começar."
-    :saldo<0
-    ?"🚨 Atenção! Você gastou mais do que recebeu neste mês."
-    :gastos>ganhos*0.8
-    ?"⚠️ Você já gastou mais de 80% dos ganhos deste mês."
-    :"💚 Muito bem! Seu saldo está positivo. Pense em guardar uma parte.";
-
-  mostrarGrafico(lista,gastos);
-  return {ganhos,gastos,saldo};
+if(!salvar()){
+db.mov.pop();return;
 }
 
-function desafiosDoMes(lista,ganhos,gastos){
-  const despesas=lista.filter(m=>m.tipo==="despesa").length;
-  const entradas=lista.filter(m=>m.tipo==="ganho").length;
+$("formGasto").reset();
+$("data").value=hoje();
+$("mes").value=data.slice(0,7);
+atualizarCategorias();
+atualizar();
 
-  return [
-    {nome:"🚀 Primeiro passo",desc:"Registre uma movimentação.",atual:Math.min(lista.length,1),meta:1},
-    {nome:"💚 Primeira entrada",desc:"Registre um ganho.",atual:Math.min(entradas,1),meta:1},
-    {nome:"🕵️ Detetive dos gastos",desc:"Registre 5 despesas.",atual:Math.min(despesas,5),meta:5},
-    {nome:"🎯 Sonhador",desc:"Crie uma meta financeira.",atual:Math.min(dados.metas.length,1),meta:1},
-    {nome:"⚖️ Saldo positivo",desc:"Tenha ganhos maiores ou iguais aos gastos.",atual:ganhos>0&&ganhos>=gastos?1:0,meta:1}
-  ];
+alert(aviso?
+aviso+"\n\n✅ Gasto registrado normalmente.":
+"✅ Movimentação salva!");
 }
 
-function mostrarDesafios(lista,ganhos,gastos){
-  const caixa=$("listaDesafios");
-  caixa.replaceChildren();
-
-  desafiosDoMes(lista,ganhos,gastos).forEach(d=>{
-    const pronto=d.atual>=d.meta;
-    const card=criar("div",undefined,"desafio"+(pronto?" concluido":""));
-    card.append(
-      criar("h3",d.nome+(pronto?" ✅":"")),
-      criar("p",d.desc)
-    );
-
-    const barra=criar("div",undefined,"barra");
-    const progresso=criar("div",undefined,"progresso");
-    progresso.style.width=(d.atual/d.meta*100)+"%";
-    barra.appendChild(progresso);
-    card.append(barra,criar("small",d.atual+"/"+d.meta+" concluído"));
-    caixa.appendChild(card);
-  });
+function excluirMovimento(codigo){
+if(!confirm("Excluir esta movimentação?"))return;
+db.mov=db.mov.filter(x=>x.id!==codigo);
+salvar();atualizar();
 }
 
-function inicioSemana(){
-  const hoje=new Date();
-  const segunda=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate());
-  segunda.setDate(segunda.getDate()-(segunda.getDay()+6)%7);
-  return segunda;
+function mostrarComprovante(x){
+const c=$("comprovante");
+c.replaceChildren();
+
+const box=criar("div",undefined,"item");
+box.append(
+criar("h3","🧾 Finanças Jovem"),
+criar("p","Descrição: "+x.descricao),
+criar("p","Categoria: "+x.categoria),
+criar("p","Data: "+x.data.split("-").reverse().join("/")),
+criar("p","Tipo: "+(x.tipo==="ganho"?"Ganho":"Despesa")),
+criar("h3","Valor: "+money(x.valor)),
+criar("p","Registro pessoal, sem valor fiscal.")
+);
+
+const imprimir=criar("button","🖨️ Imprimir comprovante","btn");
+imprimir.onclick=()=>{
+const janela=window.open("","_blank");
+if(!janela){
+alert("Permita a abertura de janelas para imprimir.");
+return;
+}
+const texto=[
+"FINANÇAS JOVEM",
+"Descrição: "+x.descricao,
+"Categoria: "+x.categoria,
+"Data: "+x.data,
+"Tipo: "+x.tipo,
+"Valor: "+money(x.valor),
+"Registro pessoal, sem valor fiscal."
+].join("\n");
+const pre=janela.document.createElement("pre");
+pre.textContent=texto;
+janela.document.body.append(pre);
+janela.print();
+};
+box.append(imprimir);
+c.append(box);
 }
 
-function desafioSemanal(){
-  const segunda=inicioSemana();
-  const domingo=new Date(segunda);
-  domingo.setDate(domingo.getDate()+6);
+function mostrarMovimentos(){
+const c=$("listaGastos");
+c.replaceChildren();
 
-  const inicio=dataLocal(segunda);
-  const fim=dataLocal(domingo);
-
-  const dias=new Set(
-    dados.movimentos
-      .filter(m=>m.data>=inicio&&m.data<=fim)
-      .map(m=>m.data)
-  );
-
-  const progresso=Math.min(3,dias.size);
-
-  $("periodoSemana").textContent=
-    "Semana: "+inicio.split("-").reverse().join("/")+
-    " a "+fim.split("-").reverse().join("/");
-
-  $("barraSemanal").style.width=(progresso/3*100)+"%";
-  $("progressoSemanal").textContent=progresso+"/3 dias registrados";
-
-  if(progresso===3&&!dados.premios.includes(inicio)){
-    dados.premios.push(inicio);
-    salvar();
-  }
-
-  const ganhou=dados.premios.includes(inicio);
-
-  $("premioSemanal").textContent=ganhou
-    ?"🏆 Parabéns! Medalha semanal desbloqueada! +50 XP"
-    :"🔒 Recompensa: Medalha Disciplina Financeira +50 XP";
-
-  return dados.premios.length;
+const lista=mesMov();
+if(!lista.length){
+vazio(c,"Nenhuma movimentação neste mês.");
+return;
 }
 
-function atualizarNiveis(){
-  const movimentos=dados.movimentos;
-  const entradas=movimentos.filter(m=>m.tipo==="ganho").length;
-  const despesas=movimentos.filter(m=>m.tipo==="despesa").length;
+lista.forEach(x=>{
+const linha=criar("div",undefined,"linha");
+const esquerda=criar("div");
 
-  const conquistas=[
-    {nome:"🚀 Primeiro registro",desc:"Registre uma movimentação.",ok:movimentos.length>=1,xp:20},
-    {nome:"💚 Dinheiro na mão",desc:"Registre seu primeiro ganho.",ok:entradas>=1,xp:20},
-    {nome:"🕵️ Detetive dos gastos",desc:"Registre 5 despesas.",ok:despesas>=5,xp:40},
-    {nome:"📚 Organização é tudo",desc:"Registre 10 movimentações.",ok:movimentos.length>=10,xp:50},
-    {nome:"🎯 Sonhos em ação",desc:"Crie uma meta.",ok:dados.metas.length>=1,xp:30},
-    {nome:"🏅 Disciplina semanal",desc:"Conclua um desafio semanal.",ok:dados.premios.length>=1,xp:50}
-  ];
+esquerda.append(
+criar("strong",x.descricao),
+criar("small",x.categoria+" • "+x.data.split("-").reverse().join("/"))
+);
 
-  const xpConquistas=conquistas.reduce((s,c)=>s+(c.ok?c.xp:0),0);
-  const xp=xpConquistas+dados.premios.length*50;
+const direita=criar("div");
+direita.append(
+criar("strong",
+(x.tipo==="ganho"?"+ ":"- ")+money(x.valor),
+x.tipo==="ganho"?"verde":"vermelho")
+);
 
-  let indice=0;
-  niveis.forEach((n,i)=>{
-    if(xp>=n.xp)indice=i;
-  });
+const comprovante=criar("button","🧾");
+comprovante.title="Ver comprovante";
+comprovante.onclick=()=>mostrarComprovante(x);
 
-  const atual=niveis[indice];
-  const proximo=niveis[indice+1];
+const excluir=criar("button","Excluir");
+excluir.onclick=()=>excluirMovimento(x.id);
 
-  $("iconeNivel").textContent=atual.icone;
-  $("nomeNivel").textContent="Nível "+(indice+1)+" • "+atual.nome;
-  $("xpTotal").textContent=xp+" XP acumulados";
-
-  if(proximo){
-    const percentual=(xp-atual.xp)/(proximo.xp-atual.xp)*100;
-    $("barraNivel").style.width=Math.min(100,percentual)+"%";
-    $("proximoNivel").textContent=
-      "Faltam "+(proximo.xp-xp)+" XP para "+proximo.nome;
-  }else{
-    $("barraNivel").style.width="100%";
-    $("proximoNivel").textContent="👑 Você alcançou o nível máximo!";
-  }
-
-  const caixa=$("listaConquistas");
-  caixa.replaceChildren();
-
-  conquistas.forEach(c=>{
-    const card=criar(
-      "div",undefined,
-      "conquista "+(c.ok?"concluida":"bloqueada")
-    );
-
-    card.append(
-      criar("h3",c.nome+(c.ok?" ✅":" 🔒")),
-      criar("p",c.desc),
-      criar("small",(c.ok?"Conquistada":"Bloqueada")+" • "+c.xp+" XP")
-    );
-
-    caixa.appendChild(card);
-  });
+direita.append(comprovante,excluir);
+linha.append(esquerda,direita);
+c.append(linha);
+});
 }
 
-function adicionarMeta(e){
-  e.preventDefault();
-
-  const nome=$("nomeMeta").value.trim();
-  const valor=valorValido($("valorMeta").value);
-  const guardado=valorValido($("guardadoMeta").value,true);
-
-  if(!nome||valor===null||guardado===null){
-    alert("Preencha os dados da meta corretamente.");
-    return;
-  }
-
-  const meta={id:idNovo(),nome,valor,guardado};
-  dados.metas.push(meta);
-
-  if(!salvar()){
-    dados.metas.pop();
-    return;
-  }
-
-  $("formMeta").reset();
-  $("guardadoMeta").value="0";
-  atualizar();
-  alert("🎯 Meta criada!");
+function salvarLimite(){
+const cat=$("categoriaLimite").value;
+const valor=valido($("valorLimite").value,true);
+if(valor===null){
+alert("Digite um limite válido.");return;
+}
+db.limites[cat]=valor;
+salvar();atualizar();
+alert("✅ Limite salvo!");
 }
 
-function adicionarNaMeta(id){
-  const meta=dados.metas.find(m=>m.id===id);
-  if(!meta)return;
+function mostrarLimites(){
+const c=$("listaLimites");
+c.replaceChildren();
 
-  const texto=prompt("Quanto deseja guardar? Ex.: 25,50");
-  if(texto===null)return;
+categoriasDespesa.forEach(cat=>{
+const limite=db.limites[cat];
+if(limite===undefined)return;
 
-  const valor=valorValido(texto.trim().replace(",","."));
+const gasto=gastoCategoria(cat,$("mes").value);
+const percentual=limite>0?gasto/limite*100:gasto>0?100:0;
+const box=criar("div",undefined,"item");
 
-  if(valor===null){
-    alert("Digite um valor positivo válido.");
-    return;
-  }
+box.append(
+criar("h3",cat),
+criar("p",money(gasto)+" de "+money(limite)),
+barra(percentual,gasto>=limite),
+criar("p",gasto>limite?
+"🚨 Ultrapassou em "+money(gasto-limite):
+gasto===limite?"⚠️ Limite atingido":
+"✅ Restam "+money(limite-gasto))
+);
 
-  meta.guardado=Math.round((meta.guardado+valor)*100)/100;
-  salvar();
-  atualizar();
+const remover=criar("button","Remover limite","btn perigo");
+remover.onclick=()=>{
+if(confirm("Remover este limite?")){
+delete db.limites[cat];
+salvar();atualizar();
+}
+};
+
+box.append(remover);
+c.append(box);
+});
+
+if(!c.children.length)vazio(c,"Nenhum limite cadastrado.");
 }
 
-function excluirMeta(id){
-  if(!confirm("Excluir esta meta?"))return;
-  dados.metas=dados.metas.filter(m=>m.id!==id);
-  salvar();
-  atualizar();
+function registrarParcelas(e){
+e.preventDefault();
+
+const nome=$("parcelaNome").value.trim();
+const categoria=$("parcelaCategoria").value;
+const valor=valido($("parcelaValor").value);
+const qtd=Number($("parcelaQtd").value);
+const data=$("parcelaData").value;
+
+if(!nome||valor===null||!Number.isInteger(qtd)||qtd<2||qtd>36||!data){
+alert("Confira os dados das parcelas.");return;
+}
+
+const [ano,mes,dia]=data.split("-").map(Number);
+const centavos=Math.round(valor*100);
+const base=Math.floor(centavos/qtd);
+const resto=centavos%qtd;
+
+if(base===0){
+alert("Valor muito pequeno para essa quantidade de parcelas.");
+return;
+}
+
+const novas=[];
+
+for(let i=0;i<qtd;i++){
+const primeiro=new Date(ano,mes-1+i,1);
+const ultimo=new Date(
+primeiro.getFullYear(),primeiro.getMonth()+1,0
+).getDate();
+
+const venc=new Date(
+primeiro.getFullYear(),
+primeiro.getMonth(),
+Math.min(dia,ultimo)
+);
+
+const dataParcela=[
+venc.getFullYear(),
+String(venc.getMonth()+1).padStart(2,"0"),
+String(venc.getDate()).padStart(2,"0")
+].join("-");
+
+novas.push({
+id:novoId(),
+tipo:"despesa",
+categoria,
+descricao:nome+" ("+(i+1)+"/"+qtd+")",
+valor:(base+(i===qtd-1?resto:0))/100,
+data:dataParcela,
+parcela:true
+});
+}
+
+const avisos=[];
+const meses=[...new Set(novas.map(x=>x.data.slice(0,7)))];
+
+meses.forEach(m=>{
+const limite=db.limites[categoria];
+if(limite===undefined)return;
+
+const adicional=novas
+.filter(x=>x.data.slice(0,7)===m)
+.reduce((s,x)=>s+x.valor,0);
+
+const novo=gastoCategoria(categoria,m)+adicional;
+
+if(novo>limite){
+avisos.push(m+": excesso de "+money(novo-limite));
+}
+});
+
+db.mov.push(...novas);
+
+if(!salvar()){
+db.mov=db.mov.filter(x=>!novas.some(n=>n.id===x.id));
+return;
+}
+
+$("formParcela").reset();
+atualizar();
+
+alert("✅ Parcelas registradas!"+
+(avisos.length?"\n\n🚨 Limites:\n"+avisos.join("\n"):""));
+}
+
+function atualizarVencimentos(){
+const c=$("vencimentos");
+c.replaceChildren();
+
+const inicio=hoje();
+const d=new Date();
+d.setDate(d.getDate()+30);
+const fim=[
+d.getFullYear(),
+String(d.getMonth()+1).padStart(2,"0"),
+String(d.getDate()).padStart(2,"0")
+].join("-");
+
+const lista=db.mov
+.filter(x=>x.parcela&&x.data>=inicio&&x.data<=fim)
+.sort((a,b)=>a.data.localeCompare(b.data));
+
+if(!lista.length){
+vazio(c,"Nenhuma parcela registrada para os próximos 30 dias.");
+return;
+}
+
+lista.forEach(x=>{
+c.append(criar("div",
+"📆 "+x.data.split("-").reverse().join("/")+
+" • "+x.descricao+" • "+money(x.valor),"item"));
+});
+}
+
+function criarMeta(e){
+e.preventDefault();
+
+const nome=$("metaNome").value.trim();
+const valor=valido($("metaValor").value);
+const guardado=valido($("metaGuardado").value,true);
+
+if(!nome||valor===null||guardado===null){
+alert("Confira os dados.");return;
+}
+
+db.metas.push({id:novoId(),nome,valor,guardado});
+salvar();
+$("formMeta").reset();
+$("metaGuardado").value=0;
+atualizar();
+alert("🎯 Meta criada!");
+}
+
+function totalGuardado(){
+return db.metas.reduce((s,m)=>s+Number(m.guardado),0)
++Number(db.reserva.guardado||0);
 }
 
 function mostrarMetas(){
-  const caixa=$("listaMetas");
-  caixa.replaceChildren();
+const c=$("listaMetas");
+c.replaceChildren();
 
-  if(!dados.metas.length){
-    caixa.appendChild(criar("p","Nenhuma meta cadastrada.","aviso"));
-    return;
-  }
+if(!db.metas.length){
+vazio(c,"Nenhuma meta cadastrada.");
+return;
+}
 
-  dados.metas.forEach(m=>{
-    const p=Math.min(100,m.guardado/m.valor*100);
-    const card=criar("div",undefined,"meta");
+db.metas.forEach(m=>{
+const box=criar("div",undefined,"item");
 
-    card.append(
-      criar("h3",m.nome),
-      criar("p",dinheiro(m.guardado)+" de "+dinheiro(m.valor)+" • "+p.toFixed(0)+"%")
-    );
+box.append(
+criar("h3",m.nome),
+criar("p",money(m.guardado)+" de "+money(m.valor)),
+barra(m.guardado/m.valor*100)
+);
 
-    const barra=criar("div",undefined,"barra");
-    const progresso=criar("div",undefined,"progresso");
-    progresso.style.width=p+"%";
-    barra.appendChild(progresso);
-    card.appendChild(barra);
+const adicionar=criar("button","🐷 Guardar valor","btn");
+adicionar.onclick=()=>{
+const texto=prompt("Quanto deseja guardar? Ex.: 25,50");
+if(texto===null)return;
+const valor=valido(texto.replace(",","."));
+if(valor===null){
+alert("Valor inválido.");return;
+}
+m.guardado=Math.round((m.guardado+valor)*100)/100;
+salvar();atualizar();
+};
 
-    const adicionar=criar("button","💰 Guardar valor","btn");
-    adicionar.onclick=()=>adicionarNaMeta(m.id);
+const excluir=criar("button","Excluir meta","btn perigo");
+excluir.onclick=()=>{
+if(confirm("Excluir esta meta?")){
+db.metas=db.metas.filter(x=>x.id!==m.id);
+salvar();atualizar();
+}
+};
 
-    const excluir=criar("button","Excluir meta","btn perigo");
-    excluir.onclick=()=>excluirMeta(m.id);
+box.append(adicionar,excluir);
+c.append(box);
+});
+}
 
-    card.append(adicionar,excluir);
-    caixa.appendChild(card);
-  });
+function salvarReserva(){
+const valor=valido($("reservaAlvo").value);
+if(valor===null){
+alert("Digite um objetivo válido.");return;
+}
+db.reserva.alvo=valor;
+salvar();atualizar();
+alert("✅ Objetivo salvo!");
+}
+
+function adicionarReserva(){
+const texto=prompt("Quanto deseja adicionar à reserva?");
+if(texto===null)return;
+const valor=valido(texto.replace(",","."));
+if(valor===null){
+alert("Valor inválido.");return;
+}
+db.reserva.guardado=Math.round(
+(Number(db.reserva.guardado)||0)+valor
+)*100/100;
+salvar();atualizar();
+}
+
+function atualizarReserva(){
+const c=$("reservaStatus");
+c.replaceChildren();
+
+const alvo=Number(db.reserva.alvo)||200;
+const guardado=Number(db.reserva.guardado)||0;
+
+c.append(
+criar("p",money(guardado)+" de "+money(alvo)),
+barra(guardado/alvo*100)
+);
+}
+
+function segundaSemana(){
+const d=new Date();
+const s=new Date(d.getFullYear(),d.getMonth(),d.getDate());
+s.setDate(s.getDate()-(s.getDay()+6)%7);
+return s;
+}
+
+function dataLocal(d){
+return [
+d.getFullYear(),
+String(d.getMonth()+1).padStart(2,"0"),
+String(d.getDate()).padStart(2,"0")
+].join("-");
+}
+
+function atualizarSemana(){
+const s=segundaSemana();
+const fim=new Date(s);
+fim.setDate(fim.getDate()+6);
+
+const inicio=dataLocal(s);
+const final=dataLocal(fim);
+
+const dias=new Set(
+db.mov.filter(x=>x.data>=inicio&&x.data<=final&&x.data<=hoje())
+.map(x=>x.data)
+);
+
+const progresso=Math.min(3,dias.size);
+
+$("semanaPeriodo").textContent="De "+
+inicio.split("-").reverse().join("/")+" até "+
+final.split("-").reverse().join("/");
+
+$("semanaProgresso").textContent=progresso+"/3 dias";
+$("barraSemana").style.width=progresso/3*100+"%";
+
+if(progresso===3&&!db.premios.includes(inicio)){
+db.premios.push(inicio);
+salvar();
+}
+
+$("premioSemana").textContent=db.premios.includes(inicio)?
+"🏆 Medalha conquistada! +50 XP e +50 moedas":
+"🔒 Recompensa: 50 XP e 50 moedas";
+}
+
+function concluirDiaSemGastar(){
+const data=$("diaSemGastar").value;
+
+if(!data||data>hoje()){
+alert("Escolha uma data válida que já passou.");return;
+}
+
+if(db.diasSemGastar.includes(data)){
+alert("Esse dia já foi registrado.");return;
+}
+
+const gastos=db.mov.some(x=>x.tipo==="despesa"&&x.data===data);
+
+if(gastos){
+alert("Há despesas registradas nesse dia. Revise os registros antes de concluir.");
+return;
+}
+
+db.diasSemGastar.push(data);
+salvar();atualizar();
+alert("🌿 Missão concluída! Você ganhou 10 XP e 10 moedas!");
+}
+
+function registrar30(){
+const valor=valido($("valor30").value);
+if(valor===null){
+alert("Digite um valor válido.");return;
+}
+
+const data=hoje();
+
+if(db.desafio30.some(x=>x.data===data)){
+alert("Você já registrou a economia de hoje.");return;
+}
+
+if(db.desafio30.length>=30){
+alert("Você já completou os 30 registros!");return;
+}
+
+db.desafio30.push({data,valor});
+salvar();atualizar();
+$("valor30").value="";
+alert("🐷 Economia registrada!");
+}
+
+function atualizarDesafio30(){
+const c=$("progresso30");
+c.replaceChildren();
+
+const qtd=db.desafio30.length;
+const total=db.desafio30.reduce((s,x)=>s+x.valor,0);
+
+c.append(
+criar("p",qtd+"/30 dias registrados"),
+barra(qtd/30*100),
+criar("p","Total informado: "+money(total)),
+criar("p",qtd>=30?
+"🏆 Desafio concluído! +100 XP e +100 moedas":
+"Continue registrando sua economia!")
+);
+}
+
+function atualizarDesafiosEconomia(){
+const c=$("desafiosEconomia");
+c.replaceChildren();
+const guardado=totalGuardado();
+
+desafiosEconomia.forEach(d=>{
+const pronto=guardado>=d.valor;
+const premiado=db.economiaPremiada.includes(d.valor);
+
+const box=criar("div",undefined,"item"+(pronto?" ok":""));
+
+box.append(
+criar("h3",d.nome),
+criar("p","Junte "+money(d.valor)),
+barra(guardado/d.valor*100),
+criar("p",money(Math.min(guardado,d.valor))+" de "+money(d.valor))
+);
+
+const b=criar("button",
+premiado?"✅ Recompensa resgatada":
+pronto?"🎁 Resgatar recompensa":
+"🔒 Ainda bloqueado","btn");
+
+b.disabled=premiado||!pronto;
+
+b.onclick=()=>{
+if(totalGuardado()<d.valor)return;
+if(db.economiaPremiada.includes(d.valor))return;
+
+db.economiaPremiada.push(d.valor);
+salvar();atualizar();
+
+alert("🏆 Desafio concluído!\n+"+d.xp+
+" XP\n+"+d.xp+" moedas!");
+};
+
+box.append(b);
+c.append(box);
+});
+}
+
+function conquistas(){
+return [
+{nome:"🚀 Primeiro registro",ok:db.mov.length>=1,xp:20},
+{nome:"💚 Primeiro ganho",ok:db.mov.some(x=>x.tipo==="ganho"),xp:20},
+{nome:"🕵️ Detetive dos gastos",ok:db.mov.filter(x=>x.tipo==="despesa").length>=5,xp:40},
+{nome:"📚 Organização é tudo",ok:db.mov.length>=10,xp:50},
+{nome:"🎯 Sonhador",ok:db.metas.length>=1,xp:30},
+{nome:"🌿 Dia sem gastar",ok:db.diasSemGastar.length>=1,xp:10},
+{nome:"📆 Desafio de 30 dias",ok:db.desafio30.length>=30,xp:100}
+];
+}
+
+function xpTotal(){
+const base=conquistas().reduce((s,c)=>s+(c.ok?c.xp:0),0);
+const economia=desafiosEconomia
+.filter(d=>db.economiaPremiada.includes(d.valor))
+.reduce((s,d)=>s+d.xp,0);
+
+return base+economia+
+db.premios.length*50+
+db.quiz.length*10+
+db.vf.length*10+
+db.aulas.length*20+
+(db.presente?50:0);
+}
+
+function moedasDisponiveis(){
+return Math.max(0,xpTotal()-Number(db.moedasGastas||0));
+}
+
+function atualizarNivel(){
+const xp=xpTotal();
+let indice=0;
+
+niveis.forEach((n,i)=>{
+if(xp>=n.xp)indice=i;
+});
+
+const atual=niveis[indice];
+const proximo=niveis[indice+1];
+
+$("nivelIcone").textContent=atual.icone;
+$("nivelNome").textContent="Nível "+(indice+1)+" • "+atual.nome;
+$("nivelXP").textContent=xp+" XP acumulados";
+
+$("barraNivel").style.width=proximo?
+Math.min(100,(xp-atual.xp)/(proximo.xp-atual.xp)*100)+"%":
+"100%";
+
+$("proximoNivel").textContent=proximo?
+"Faltam "+(proximo.xp-xp)+" XP para "+proximo.nome:
+"👑 Nível máximo alcançado!";
+
+$("finny").textContent=db.compras.includes("avatar")?
+"🐱":atual.icone+" 🐾";
+
+const c=$("listaConquistas");
+c.replaceChildren();
+
+conquistas().forEach(x=>{
+const box=criar("div",undefined,"item"+(x.ok?" ok":""));
+
+box.append(
+criar("h3",x.nome+(x.ok?" ✅":" 🔒")),
+criar("p",(x.ok?"Conquistada":"Bloqueada")+" • "+x.xp+" XP")
+);
+
+c.append(box);
+});
+}
+
+function atualizarSequencia(){
+const dias=new Set(
+db.mov.map(x=>x.data).filter(x=>x<=hoje())
+);
+
+let atual=new Date();
+let seq=0;
+
+if(!dias.has(dataLocal(atual))){
+atual.setDate(atual.getDate()-1);
+}
+
+while(dias.has(dataLocal(atual))){
+seq++;
+atual.setDate(atual.getDate()-1);
+}
+
+$("sequencia").textContent="🔥 "+
+seq+" dia(s) consecutivo(s) com registros!";
+}
+
+function abrirPresente(){
+if(db.presente)return;
+
+const quantidade=conquistas().filter(x=>x.ok).length;
+
+if(quantidade<3){
+alert("Complete três conquistas primeiro!");
+return;
+}
+
+db.presente=true;
+salvar();atualizar();
+
+alert("🎁 Surpresa! Você ganhou 50 XP e 50 moedas!");
+}
+
+function atualizarPresente(){
+const quantidade=conquistas().filter(x=>x.ok).length;
+
+$("botaoPresente").disabled=db.presente||quantidade<3;
+
+$("statusPresente").textContent=db.presente?
+"🎉 Presente resgatado!":
+"Conquistas: "+quantidade+"/3";
+}
+
+function atualizarQuiz(){
+const c=$("quiz");
+c.replaceChildren();
+
+perguntas.forEach((q,i)=>{
+const box=criar("div",undefined,"item");
+box.append(criar("h3",(i+1)+". "+q.p));
+
+if(db.quiz.includes(i)){
+box.append(criar("p","✅ Respondida corretamente!"));
+}else{
+q.o.forEach((op,j)=>{
+const b=criar("button",op,"btn azul");
+
+b.onclick=()=>{
+if(j===q.c){
+db.quiz.push(i);
+salvar();atualizar();
+alert("🎉 Correto! +10 XP e +10 moedas");
+}else{
+alert("Ainda não! Tente novamente.");
+}
+};
+
+box.append(b);
+});
+}
+
+c.append(box);
+});
+}
+
+function atualizarVF(){
+const c=$("verdadeiroFalso");
+c.replaceChildren();
+
+perguntasVF.forEach((q,i)=>{
+const box=criar("div",undefined,"item");
+box.append(criar("h3",q.p));
+
+if(db.vf.includes(i)){
+box.append(criar("p","✅ Respondida corretamente!"));
+}else{
+[true,false].forEach(resposta=>{
+const b=criar("button",
+resposta?"✅ Verdadeiro":"❌ Falso","btn azul");
+
+b.onclick=()=>{
+if(resposta===q.r){
+db.vf.push(i);
+salvar();atualizar();
+alert("🎉 Resposta correta! +10 XP e +10 moedas");
+}else{
+alert("Resposta incorreta. Tente novamente!");
+}
+};
+
+box.append(b);
+});
+}
+
+c.append(box);
+});
+}
+
+function atualizarAulas(){
+const c=$("listaAulas");
+c.replaceChildren();
+
+aulas.forEach((a,i)=>{
+const concluida=db.aulas.includes(i);
+const box=criar("div",undefined,"item");
+
+box.append(
+criar("h3",a.titulo),
+criar("p",a.texto)
+);
+
+const b=criar("button",
+concluida?"✅ Aula concluída":"✅ Concluir aula","btn");
+
+b.disabled=concluida;
+
+b.onclick=()=>{
+if(db.aulas.includes(i))return;
+
+db.aulas.push(i);
+salvar();atualizar();
+alert("🎓 Aula concluída! +20 XP e +20 moedas");
+};
+
+box.append(b);
+c.append(box);
+});
+}
+
+function atualizarLoja(){
+const saldo=moedasDisponiveis();
+
+$("moedasInicio").textContent=saldo;
+$("moedasLoja").textContent=saldo;
+
+const c=$("itensLoja");
+c.replaceChildren();
+
+produtos.forEach(p=>{
+const comprado=db.compras.includes(p.id);
+const suficiente=saldo>=p.preco;
+
+const box=criar("div",undefined,
+"item"+(comprado?" ok":" bloqueado"));
+
+box.append(
+criar("h3",p.nome),
+criar("p","Preço: "+p.preco+" moedas")
+);
+
+const b=criar("button",
+comprado?"✅ Desbloqueado":
+suficiente?"🪙 Comprar por "+p.preco+" moedas":
+"🔒 Faltam "+(p.preco-saldo)+" moedas","btn");
+
+b.disabled=comprado||!suficiente;
+
+b.onclick=()=>{
+if(db.compras.includes(p.id))return;
+
+if(moedasDisponiveis()<p.preco){
+alert("Moedas insuficientes.");return;
+}
+
+if(!confirm("Comprar "+p.nome+" por "+
+p.preco+" moedas virtuais?"))return;
+
+db.compras.push(p.id);
+db.moedasGastas+=p.preco;
+
+if(p.id==="tema")db.tema="claro";
+
+salvar();
+aplicarTema();
+atualizar();
+
+alert("🎉 Item comprado e desbloqueado!");
+};
+
+box.append(b);
+c.append(box);
+});
+
+$("avatarAtual").textContent=db.compras.includes("avatar")?
+"🐱 Avatar gatinho desbloqueado":
+"🌱 Avatar inicial";
+
+if(db.compras.includes("vip")){
+$("avatarAtual").textContent+=" • 👑 VIP";
+}
+
+if(db.compras.includes("diamante")){
+$("avatarAtual").textContent+=" • 💎 Diamante";
+}
+}
+
+function aplicarTema(){
+document.body.classList.toggle("claro",db.tema==="claro");
+}
+
+function trocarTema(){
+if(!db.compras.includes("tema")){
+alert("🔒 Compre o tema claro na loja primeiro.");
+return;
+}
+
+db.tema=db.tema==="claro"?"escuro":"claro";
+salvar();aplicarTema();
+}
+
+function atualizarCalendario(){
+const c=$("calendario");
+c.replaceChildren();
+
+const [ano,mes]=$("mes").value.split("-").map(Number);
+const inicio=new Date(ano,mes-1,1);
+const qtd=new Date(ano,mes,0).getDate();
+const offset=(inicio.getDay()+6)%7;
+
+["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"].forEach(d=>{
+c.append(criar("div",d,"dia cab"));
+});
+
+for(let i=0;i<offset;i++){
+c.append(criar("div",""));
+}
+
+for(let dia=1;dia<=qtd;dia++){
+const data=$("mes").value+"-"+String(dia).padStart(2,"0");
+const tem=db.mov.some(x=>x.data===data);
+const cel=criar("div",String(dia),"dia"+(tem?" tem":""));
+cel.title=tem?"Dia com movimentação":"Sem movimentação";
+c.append(cel);
+}
+}
+
+function simular(){
+const valor=valido($("simValor").value);
+
+if(valor===null){
+alert("Digite um valor válido.");return;
+}
+
+const lista=mesMov();
+const saldo=total(lista,"ganho")-total(lista,"despesa");
+const novo=saldo-valor;
+
+$("resultadoSimulacao").textContent=
+"Saldo atual: "+money(saldo)+
+" | Após a compra: "+money(novo)+
+(novo<0?" 🚨 Saldo negativo!":" ✅");
+}
+
+function atualizarInicio(){
+const lista=mesMov();
+const ganho=total(lista,"ganho");
+const gasto=total(lista,"despesa");
+const saldo=ganho-gasto;
+
+$("totalGanhos").textContent=money(ganho);
+$("totalGastos").textContent=money(gasto);
+$("saldo").textContent=money(saldo);
+$("saldo").className=saldo<0?"vermelho":"verde";
+
+$("saudacao").textContent=db.nome?
+"👋 Olá, "+db.nome+"!":
+"👋 Bem-vindo ao Finanças Jovem!";
+
+$("falaFinny").textContent=saldo<0?
+"🐾 Finny: Opa! Vamos revisar os gastos para melhorar seu saldo?":
+"🐾 Finny: Cada real economizado aproxima você dos seus sonhos!";
+
+$("assistente").textContent=ganho===0?
+"Registre seus ganhos para começar a acompanhar seu orçamento.":
+saldo<0?
+"🚨 Você gastou mais do que recebeu neste mês.":
+gasto>ganho*.8?
+"⚠️ Você já gastou mais de 80% dos ganhos.":
+"💚 Seu saldo está positivo! Continue assim!";
+
+const grafico=$("grafico");
+grafico.replaceChildren();
+
+const grupos={};
+
+lista.filter(x=>x.tipo==="despesa").forEach(x=>{
+grupos[x.categoria]=(grupos[x.categoria]||0)+x.valor;
+});
+
+Object.entries(grupos).sort((a,b)=>b[1]-a[1]).forEach(([cat,v])=>{
+const box=criar("div",undefined,"item");
+box.append(
+criar("p",cat+" • "+money(v)+" • "+(v/gasto*100).toFixed(1)+"%"),
+barra(v/gasto*100)
+);
+grafico.append(box);
+});
+
+if(!grafico.children.length){
+vazio(grafico,"Nenhuma despesa neste mês.");
+}
+
+const maiores=$("maioresGastos");
+maiores.replaceChildren();
+
+lista.filter(x=>x.tipo==="despesa")
+.sort((a,b)=>b.valor-a.valor)
+.slice(0,3)
+.forEach((x,i)=>{
+maiores.append(criar("div",
+(i+1)+"º "+x.descricao+" • "+money(x.valor),"item"));
+});
+
+if(!maiores.children.length){
+vazio(maiores,"Nenhum gasto registrado.");
+}
+
+atualizarEvolucao();
+atualizarCalendario();
+}
+
+function atualizarEvolucao(){
+const c=$("evolucao");
+c.replaceChildren();
+
+const [ano,mes]=$("mes").value.split("-").map(Number);
+const anterior=new Date(ano,mes-2,1);
+const mesAnterior=dataLocal(anterior).slice(0,7);
+
+const atual=mesMov();
+const antigo=db.mov.filter(x=>x.data.slice(0,7)===mesAnterior);
+
+const gastoAtual=total(atual,"despesa");
+const gastoAnterior=total(antigo,"despesa");
+
+c.append(
+criar("p","Mês atual: "+money(gastoAtual)),
+criar("p","Mês anterior: "+money(gastoAnterior))
+);
+
+const diferenca=gastoAtual-gastoAnterior;
+
+c.append(criar("div",
+diferenca<0?
+"💚 Você gastou "+money(Math.abs(diferenca))+" a menos.":
+diferenca>0?
+"⚠️ Você gastou "+money(diferenca)+" a mais.":
+"✨ Seus gastos ficaram iguais.","dica"));
+}
+
+function novaDica(){
+$("dicaDia").textContent=
+dicas[Math.floor(Math.random()*dicas.length)];
+}
+
+function criarDesejo(e){
+e.preventDefault();
+
+const nome=$("desejoNome").value.trim();
+const valor=valido($("desejoValor").value);
+const prioridade=$("desejoPrioridade").value;
+
+if(!nome||valor===null){
+alert("Confira os dados.");return;
+}
+
+db.desejos.push({id:novoId(),nome,valor,prioridade});
+salvar();
+$("formDesejo").reset();
+atualizar();
+}
+
+function mostrarDesejos(){
+const c=$("listaDesejos");
+c.replaceChildren();
+
+if(!db.desejos.length){
+vazio(c,"Sua lista de desejos está vazia.");
+return;
+}
+
+db.desejos.forEach(d=>{
+const box=criar("div",undefined,"item");
+
+box.append(
+criar("h3",d.nome),
+criar("p",money(d.valor)+" • Prioridade "+d.prioridade)
+);
+
+const meta=criar("button","🎯 Transformar em meta","btn");
+meta.onclick=()=>{
+db.metas.push({
+id:novoId(),nome:d.nome,valor:d.valor,guardado:0
+});
+db.desejos=db.desejos.filter(x=>x.id!==d.id);
+salvar();atualizar();
+alert("🎯 Desejo transformado em meta!");
+};
+
+const excluir=criar("button","Excluir","btn perigo");
+excluir.onclick=()=>{
+db.desejos=db.desejos.filter(x=>x.id!==d.id);
+salvar();atualizar();
+};
+
+box.append(meta,excluir);
+c.append(box);
+});
+}
+
+function salvarCarta(){
+db.carta=$("carta").value;
+salvar();
+alert("💌 Carta salva!");
+}
+
+function mostrarCarta(){
+$("cartaExibida").textContent=db.carta?
+"💌 "+db.carta:
+"Você ainda não escreveu uma carta.";
+}
+
+function atualizarJornada(){
+const c=$("jornada");
+c.replaceChildren();
+
+c.append(
+criar("p","🏆 XP acumulados: "+xpTotal()),
+criar("p","🎯 Metas criadas: "+db.metas.length),
+criar("p","🐷 Total nos cofrinhos: "+money(totalGuardado())),
+criar("p","🎓 Aulas concluídas: "+db.aulas.length+"/"+aulas.length),
+criar("p","🏅 Medalhas semanais: "+db.premios.length)
+);
 }
 
 function salvarPerfil(e){
-  e.preventDefault();
-
-  const pct=Number($("porcentagemLazer").value);
-  if(!Number.isFinite(pct)||pct<0||pct>100){
-    alert("A porcentagem deve estar entre 0 e 100.");
-    return;
-  }
-
-  dados.nome=$("nome").value.trim();
-  dados.lazerPct=pct;
-  salvar();
-  atualizar();
-  alert("💜 Perfil salvo!");
+e.preventDefault();
+db.nome=$("nome").value.trim();
+salvar();atualizar();
+alert("💜 Perfil salvo!");
 }
 
 function baixar(texto,nome,tipo){
-  const blob=new Blob([texto],{type:tipo});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;
-  a.download=nome;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
+const url=URL.createObjectURL(new Blob([texto],{type:tipo}));
+const a=document.createElement("a");
+a.href=url;
+a.download=nome;
+document.body.append(a);
+a.click();
+a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
 function exportarCSV(){
-  const linhas=[
-    ["Data","Tipo","Categoria","Descrição","Valor"],
-    ...movimentosMes().map(m=>[
-      m.data,m.tipo,m.categoria,m.descricao,
-      m.valor.toFixed(2).replace(".",",")
-    ])
-  ];
+const linhas=[
+["Data","Tipo","Categoria","Descrição","Valor"],
+...mesMov().map(x=>[
+x.data,x.tipo,x.categoria,x.descricao,
+x.valor.toFixed(2).replace(".",",")
+])
+];
 
-  const csv="\uFEFF"+linhas.map(l=>
-    l.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(";")
-  ).join("\r\n");
+const csv="\uFEFF"+linhas.map(l=>
+l.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(";")
+).join("\r\n");
 
-  baixar(csv,"financas-jovem-"+$("mes").value+".csv","text/csv;charset=utf-8");
+baixar(csv,"financas-jovem-"+$("mes").value+".csv","text/csv;charset=utf-8");
 }
 
 function exportarBackup(){
-  baixar(
-    JSON.stringify(dados,null,2),
-    "financas-jovem-backup.json",
-    "application/json"
-  );
+baixar(
+JSON.stringify(db,null,2),
+"financas-jovem-backup.json",
+"application/json"
+);
 }
 
 async function importarBackup(e){
-  const arquivo=e.target.files[0];
-  if(!arquivo)return;
+const arquivo=e.target.files[0];
+if(!arquivo)return;
 
-  try{
-    if(arquivo.size>2000000)throw Error("Arquivo muito grande.");
+try{
+if(arquivo.size>2000000)throw Error();
 
-    const novo=JSON.parse(await arquivo.text());
+const novo=JSON.parse(await arquivo.text());
 
-    if(
-      !novo||
-      !Array.isArray(novo.movimentos)||
-      !Array.isArray(novo.metas)||
-      !Array.isArray(novo.premios)||
-      novo.movimentos.length>10000||
-      novo.metas.length>1000||
-      novo.premios.length>1000
-    )throw Error("Estrutura inválida.");
+if(!novo||!Array.isArray(novo.mov)||
+!Array.isArray(novo.metas)||
+!Array.isArray(novo.compras)||
+!Array.isArray(novo.premios)||
+novo.mov.length>10000||
+novo.metas.length>1000)throw Error();
 
-    if(!novo.movimentos.every(m=>
-      typeof m.id==="string"&&
-      typeof m.descricao==="string"&&
-      typeof m.categoria==="string"&&
-      ["ganho","despesa"].includes(m.tipo)&&
-      /^\d{4}-\d{2}-\d{2}$/.test(m.data)&&
-      valorValido(m.valor)!==null
-    ))throw Error("Movimentações inválidas.");
+if(!novo.mov.every(x=>
+typeof x.id==="string"&&
+typeof x.descricao==="string"&&
+typeof x.categoria==="string"&&
+["ganho","despesa"].includes(x.tipo)&&
+/^\d{4}-\d{2}-\d{2}$/.test(x.data)&&
+valido(x.valor)!==null
+))throw Error();
 
-    if(!novo.metas.every(m=>
-      typeof m.id==="string"&&
-      typeof m.nome==="string"&&
-      valorValido(m.valor)!==null&&
-      valorValido(m.guardado,true)!==null
-    ))throw Error("Metas inválidas.");
+if(!novo.metas.every(x=>
+typeof x.id==="string"&&
+typeof x.nome==="string"&&
+valido(x.valor)!==null&&
+valido(x.guardado,true)!==null
+))throw Error();
 
-    if(!novo.premios.every(p=>
-      typeof p==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(p)
-    ))throw Error("Prêmios inválidos.");
+if(!confirm("Substituir os dados atuais pelo backup?"))return;
 
-    if(!confirm("Substituir todos os dados atuais pelo backup?"))return;
+db={...estadoInicial(),...novo};
 
-    dados={
-      nome:String(novo.nome||"").slice(0,35),
-      lazerPct:Math.max(0,Math.min(100,Number(novo.lazerPct)||0)),
-      movimentos:novo.movimentos,
-      metas:novo.metas,
-      premios:novo.premios
-    };
+for(const k of [
+"premios","economiaPremiada","quiz","vf","aulas",
+"compras","desejos","diasSemGastar","desafio30"
+]){
+if(!Array.isArray(db[k]))db[k]=[];
+}
 
-    salvar();
-    $("nome").value=dados.nome;
-    $("porcentagemLazer").value=dados.lazerPct;
-    atualizar();
-    alert("✅ Backup importado!");
-  }catch(erro){
-    alert("Não foi possível importar este backup.");
-  }finally{
-    e.target.value="";
-  }
+db.nome=String(db.nome||"").slice(0,35);
+db.quiz=[...new Set(db.quiz.filter(x=>Number.isInteger(x)&&x>=0&&x<perguntas.length))];
+db.vf=[...new Set(db.vf.filter(x=>Number.isInteger(x)&&x>=0&&x<perguntasVF.length))];
+db.aulas=[...new Set(db.aulas.filter(x=>Number.isInteger(x)&&x>=0&&x<aulas.length))];
+db.compras=[...new Set(db.compras.filter(x=>produtos.some(p=>p.id===x)))];
+db.economiaPremiada=[...new Set(db.economiaPremiada.filter(x=>desafiosEconomia.some(d=>d.valor===x)))];
+db.premios=[...new Set(db.premios.filter(x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x)))].slice(0,1000);
+db.limites=Object.fromEntries(
+Object.entries(db.limites||{}).filter(([k,v])=>
+categoriasDespesa.includes(k)&&valido(v,true)!==null)
+);
+db.moedasGastas=Math.max(0,Number(db.moedasGastas)||0);
+if(!db.reserva||valido(db.reserva.alvo)===null||
+valido(db.reserva.guardado,true)===null){
+db.reserva={alvo:200,guardado:0};
+}
+db.desejos=db.desejos.filter(x=>x&&typeof x.id==="string"&&typeof x.nome==="string"&&valido(x.valor)!==null);
+db.desafio30=db.desafio30.filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(x.data)&&valido(x.valor)!==null).slice(0,30);
+db.diasSemGastar=[...new Set(db.diasSemGastar.filter(x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x)))];
+db.carta=String(db.carta||"").slice(0,2000);
+db.tema=db.compras.includes("tema")&&db.tema==="claro"?"claro":"escuro";
+
+salvar();
+sincronizar();
+alert("✅ Backup importado!");
+}catch(erro){
+alert("Arquivo de backup inválido.");
+}finally{
+e.target.value="";
+}
 }
 
 function apagarTudo(){
-  if(!confirm("Apagar permanentemente todos os seus registros, metas e conquistas?"))return;
+if(!confirm("Apagar permanentemente todos os dados?"))return;
+db=estadoInicial();
+salvar();
+sincronizar();
+alert("Dados apagados.");
+}
 
-  dados=dadosIniciais();
-  salvar();
+const passos=[
+["👋 Bem-vindo!","Aprenda a cuidar do dinheiro com o Finny!"],
+["💰 Controle seus gastos","Registre ganhos, despesas e compras parceladas."],
+["🎮 Defina limites","Escolha quanto pode gastar em cada categoria. O site avisa quando ultrapassar."],
+["🎯 Realize sonhos","Crie metas, cofrinhos e uma reserva de emergência."],
+["🏆 Complete desafios","Economize, responda quizzes e ganhe XP e moedas."],
+["🛍️ Visite a loja","Compre recompensas virtuais e desbloqueie itens."],
+["🌎 Planeje seu futuro","Crie uma lista de desejos e escreva uma carta para seu futuro."],
+["💚 Nossa comunidade","Participe do grupo do WhatsApp para acompanhar o projeto."],
+["🎉 Tudo pronto!","Seu dinheiro. Suas regras. Seu futuro!"]
+];
 
-  $("nome").value="";
-  $("porcentagemLazer").value="10";
-  atualizar();
-  alert("Dados apagados.");
+let passo=0;
+
+function abrirTutorial(){
+passo=0;
+$("tutorial").classList.remove("oculto");
+mostrarPasso();
+}
+
+function mostrarPasso(){
+$("tutorialTitulo").textContent=passos[passo][0];
+$("tutorialTexto").textContent=passos[passo][1];
+$("tutorialPasso").textContent="Etapa "+(passo+1)+" de "+passos.length;
+$("tutorialBarra").style.width=(passo+1)/passos.length*100+"%";
+$("tutorialBotao").textContent=passo===passos.length-1?
+"Entrar no Finanças Jovem 🚀":"Próximo ➡️";
+}
+
+function fecharTutorial(){
+db.tutorial=true;
+salvar();
+$("tutorial").classList.add("oculto");
+}
+
+function proximoTutorial(){
+if(passo<passos.length-1){
+passo++;
+mostrarPasso();
+}else{
+fecharTutorial();
+}
 }
 
 function atualizar(){
-  const lista=movimentosMes();
-  const totais=atualizarResumo(lista);
+atualizarInicio();
+mostrarMovimentos();
+mostrarLimites();
+mostrarMetas();
+atualizarReserva();
+atualizarVencimentos();
+atualizarSemana();
+atualizarDesafiosEconomia();
+atualizarDesafio30();
+atualizarNivel();
+atualizarSequencia();
+atualizarPresente();
+atualizarQuiz();
+atualizarVF();
+atualizarAulas();
+atualizarLoja();
+mostrarDesejos();
+atualizarJornada();
 
-  mostrarMovimentos(lista);
-  mostrarDesafios(lista,totais.ganhos,totais.gastos);
-  mostrarMetas();
-  desafioSemanal();
-  atualizarNiveis();
+$("historicoSemGastar").textContent=
+"🌿 Dias concluídos: "+db.diasSemGastar.length;
+}
+
+function sincronizar(){
+$("nome").value=db.nome;
+$("reservaAlvo").value=db.reserva.alvo;
+$("carta").value=db.carta;
+aplicarTema();
+atualizar();
 }
 
 carregar();
 
-$("mes").value=dataLocal().slice(0,7);
-$("data").value=dataLocal();
-$("nome").value=dados.nome;
-$("porcentagemLazer").value=dados.lazerPct;
+$("mes").value=hoje().slice(0,7);
+$("data").value=hoje();
+$("parcelaData").value=hoje();
+$("diaSemGastar").value=hoje();
 
-$("formMovimento").addEventListener("submit",adicionarMovimento);
-$("formMeta").addEventListener("submit",adicionarMeta);
-$("formPerfil").addEventListener("submit",salvarPerfil);
-
+preencherSelect($("categoriaLimite"),categoriasDespesa);
+preencherSelect($("parcelaCategoria"),categoriasDespesa);
 atualizarCategorias();
-atualizar();
-</script>
 
+$("tipo").addEventListener("change",atualizarCategorias);
+$("mes").addEventListener("change",atualizar);
+$("formGasto").addEventListener("submit",registrar);
+$("formMeta").addEventListener("submit",criarMeta);
+$("formParcela").addEventListener("submit",registrarParcelas);
+$("formDesejo").addEventListener("submit",criarDesejo);
+$("formPerfil").addEventListener("submit",salvarPerfil);
+$("arquivoBackup").addEventListener("change",importarBackup);
+
+$("categoriaLimite").addEventListener("change",()=>{
+const v=db.limites[$("categoriaLimite").value];
+$("valorLimite").value=v===undefined?"":v;
+});
+
+sincronizar();
+novaDica();
+
+if(!db.tutorial)abrirTutorial();
+
+</script>
 </body>
 </html>
