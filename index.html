@@ -2,528 +2,837 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Minhas Finanças</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finanças Jovem</title>
 <style>
-* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
-body {
-  background:#eef4ff;
-  color:#1f2937;
-  padding:0;
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#0b1020;color:#f3f5ff}
+header{background:linear-gradient(120deg,#7138d5,#315ddd,#079e91);text-align:center;padding:28px 15px;border-radius:0 0 25px 25px}
+header h1{margin:0;font-size:29px}
+header p{color:#e5e7ff}
+.app{max-width:1050px;margin:auto;padding:15px}
+nav{display:flex;gap:8px;overflow-x:auto;margin:18px 0}
+button{border:0;border-radius:11px;padding:12px;font-weight:bold;cursor:pointer;font-size:14px}
+nav button{flex:1;min-width:100px;background:#202b49;color:white}
+nav button.ativo{background:#a78bfa;color:#17122b}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a78bfa}
+.tela{display:none}
+.tela.ativa{display:block}
+.card{background:#171f37;border:1px solid #2d3855;border-radius:18px;padding:19px;margin-bottom:15px}
+.card h2{font-size:20px;margin-top:0}
+.resumo,.grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.box{background:#222d49;padding:16px;border-radius:14px;text-align:center}
+.box p{color:#bac7e0;margin:0}
+.box h2{margin:10px 0 0;overflow-wrap:anywhere}
+.verde{color:#51e6b8}
+.vermelho{color:#ff8da8}
+.amarelo{color:#ffd477}
+input,select{width:100%;padding:13px;margin:7px 0 15px;border-radius:10px;border:1px solid #394563;background:#10182e;color:white;font-size:15px}
+label{font-size:14px;color:#c9d3e9}
+.btn{width:100%;background:#9e7bff;color:#130e25;margin:5px 0}
+.azul{background:#315ddd;color:white}
+.perigo{background:#a93852;color:white}
+.linha{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #303a55}
+.linha small{display:block;color:#aebbd7;margin-top:5px}
+.linha button{background:#54283e;color:#ffc0cf;padding:8px}
+.barra{height:13px;background:#303c5b;border-radius:20px;overflow:hidden;margin:12px 0}
+.progresso{height:100%;width:0;background:linear-gradient(90deg,#9e7bff,#44e3bd);transition:width .3s}
+.desafio,.conquista,.meta{background:#202c49;border:1px solid #394665;padding:15px;border-radius:14px;margin-bottom:10px}
+.desafio.concluido,.conquista.concluida{border-color:#44e3bd;background:#173e42}
+.desafio h3,.conquista h3,.meta h3{margin:0 0 8px;font-size:16px}
+.desafio p,.conquista p{color:#bac7e0;font-size:13px;line-height:1.5}
+.bloqueada{opacity:.65}
+.dica{background:#223b48;border-left:5px solid #50e5bd;padding:15px;border-radius:10px;margin:10px 0;line-height:1.5}
+.premio{background:linear-gradient(120deg,#433072,#225a65);border-radius:15px;padding:18px;text-align:center}
+.aviso{color:#aebbd7;font-size:13px;line-height:1.5}
+.nivel{text-align:center;padding:12px}
+.nivel .icone{font-size:50px}
+.grafico{margin:14px 0}
+.grafico small{color:#c9d3e9}
+footer{text-align:center;padding:25px;color:#8b9ab8;font-size:12px}
+@media(max-width:500px){
+.grade{grid-template-columns:1fr}
+.card{padding:15px}
+.box{padding:12px}
+.box h2{font-size:19px}
+header h1{font-size:25px}
 }
-.app {
-  max-width:480px;
-  margin:0 auto;
-  min-height:100vh;
-  background:#f8fbff;
-  position:relative;
-  padding-bottom:90px;
-  box-shadow:0 0 20px rgba(0,0,0,.1);
-}
-.header {
-  background:linear-gradient(135deg,#059669,#10b981);
-  color:#fff;
-  padding:22px 18px;
-  text-align:center;
-  border-radius:0 0 22px 22px;
-}
-.header h1 { font-size:22px; }
-.header p { opacity:.9; margin-top:4px; font-size:14px; }
-.tela { display:none; padding:16px; }
-.tela.ativa { display:block; }
-.card {
-  background:#fff;
-  border-radius:16px;
-  padding:18px;
-  margin-bottom:16px;
-  box-shadow:0 4px 12px rgba(0,0,0,.06);
-}
-.motiv {
-  background:linear-gradient(135deg,#fef3c7,#dcfce7);
-  padding:18px;
-  border-radius:16px;
-  text-align:center;
-  font-weight:bold;
-  font-size:17px;
-  margin-bottom:14px;
-}
-button {
-  cursor:pointer;
-  border:none;
-  border-radius:12px;
-  padding:13px;
-  font-weight:bold;
-  font-size:15px;
-  width:100%;
-  margin:5px 0;
-}
-.primary { background:#10b981; color:#fff; }
-.secondary { background:#3b82f6; color:#fff; }
-.danger { background:#ef4444; color:#fff; }
-.warn { background:#f59e0b; color:#111; }
-input, select, textarea {
-  width:100%;
-  padding:13px;
-  border:1px solid #d1d5db;
-  border-radius:12px;
-  font-size:15px;
-  margin-top:6px;
-  margin-bottom:10px;
-}
-textarea { min-height:90px; resize:vertical; }
-label { font-weight:bold; font-size:14px; }
-.resumo {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-}
-.box {
-  padding:14px;
-  border-radius:14px;
-  text-align:center;
-}
-.green { background:#dcfce7; }
-.red { background:#fee2e2; }
-.blue { background:#dbeafe; }
-.yellow { background:#fef3c7; }
-.gasto {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:13px;
-  border-bottom:1px solid #eee;
-}
-.gasto:last-child { border-bottom:none; }
-.alert {
-  background:#fff7ed;
-  border-left:6px solid #f97316;
-  padding:13px;
-  border-radius:10px;
-  margin-top:12px;
-}
-.tip {
-  background:#ecfdf5;
-  border-left:6px solid #10b981;
-  padding:13px;
-  border-radius:10px;
-  margin-bottom:10px;
-}
-.status { text-align:center; margin-top:8px; font-size:14px; }
-.bottom {
-  position:absolute;
-  bottom:0;
-  left:0;
-  right:0;
-  background:#fff;
-  display:flex;
-  border-top:1px solid #e5e7eb;
-}
-.bottom button {
-  flex:1;
-  margin:0;
-  border-radius:0;
-  background:transparent;
-  color:#6b7280;
-  font-size:12px;
-  padding:10px 2px;
-}
-.bottom button.ativo { color:#059669; }
-canvas { max-width:100%; }
 </style>
 </head>
 <body>
 
+<header>
+<h1>⚡ Finanças Jovem</h1>
+<p>Seu dinheiro. Suas regras. Seu futuro.</p>
+<p>🚀 Transforme seus sonhos em conquistas!</p>
+</header>
+
 <div class="app">
+<nav>
+<button class="ativo" onclick="mudarTela('inicio',this)">🏠 Início</button>
+<button onclick="mudarTela('gastos',this)">💸 Gastos</button>
+<button onclick="mudarTela('metas',this)">🎯 Metas</button>
+<button onclick="mudarTela('perfil',this)">👤 Perfil</button>
+</nav>
 
-  <div class="header">
-    <h1>💰 Minhas Finanças</h1>
-    <p>Seu dinheiro e seus sonhos</p>
-  </div>
-
-  <!-- TELA INICIO -->
-  <div class="tela ativa" id="tela-inicio">
-    <div class="motiv" id="fraseMotiv">Carregando...</div>
-    <button class="warn" onclick="novaFrase()">✨ Nova Frase</button>
-    <button class="secondary" onclick="ativarNotificacao()">🔔 Ativar Notificação</button>
-    <p class="status" id="statusNotif"></p>
-
-    <div class="card">
-      <h3>📊 Resumo Rápido</h3>
-      <div class="resumo" style="margin-top:12px;">
-        <div class="box green">
-          <strong>Entrada</strong>
-          <h4 id="entrada">R$ 0</h4>
-        </div>
-        <div class="box red">
-          <strong>Gasto</strong>
-          <h4 id="totalGasto">R$ 0</h4>
-        </div>
-        <div class="box blue">
-          <strong>Sobra</strong>
-          <h4 id="sobra">R$ 0</h4>
-        </div>
-        <div class="box yellow">
-          <strong>Lazer</strong>
-          <h4 id="lazer">R$ 0</h4>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>🏆 Maior Gasto</h3>
-      <div id="maiorGasto"></div>
-    </div>
-  </div>
-
-  <!-- TELA PERFIL -->
-  <div class="tela" id="tela-perfil">
-    <div class="card">
-      <h3>👤 Meu Perfil</h3>
-
-      <label>Nome</label>
-      <input id="nomePerfil" placeholder="Ex: Julia">
-
-      <label>Salário mensal</label>
-      <input id="salario" type="number" placeholder="2800">
-
-      <label>Lazer (%)</label>
-      <input id="lazerPct" type="number" value="10" min="0" max="100">
-
-      <button class="primary" onclick="salvarPerfil()">💾 Salvar Perfil</button>
-      <button class="secondary" onclick="carregarPerfil()">📂 Carregar</button>
-      <button class="danger" onclick="apagarPerfil()">🗑️ Apagar</button>
-      <p class="status" id="statusPerfil"></p>
-    </div>
-
-    <div class="card">
-      <h3>🌟 Sonhos</h3>
-      <textarea id="sonhos" placeholder="Meus sonhos..."></textarea>
-      <button class="primary" onclick="salvarSonhos()">💾 Salvar Sonhos</button>
-      <div class="tip" id="mostrarSonhos"></div>
-    </div>
-  </div>
-
-  <!-- TELA GASTOS -->
-  <div class="tela" id="tela-gastos">
-    <div class="card">
-      <h3>🧾 Adicionar Gasto</h3>
-
-      <label>Categoria</label>
-      <select id="categoria">
-        <option>🚗 Carro</option>
-        <option>🏠 Aluguel</option>
-        <option>💡 Luz</option>
-        <option>💧 Água</option>
-        <option>🛒 Mercado</option>
-        <option>🍽️ Restaurantes</option>
-        <option>⚽ Futebol</option>
-        <option>🎁 Presentes</option>
-        <option>🧼 Higiene</option>
-        <option>🚌 Transporte</option>
-        <option>⛽ Gasolina</option>
-      </select>
-
-      <label>Valor R$</label>
-      <input id="valorGasto" type="number" placeholder="Ex: 65">
-
-      <button class="secondary" onclick="addGasto()">➕ Adicionar</button>
-      <button class="warn" onclick="addCategoria()">✨ Nova Categoria</button>
-    </div>
-
-    <div class="card">
-      <h3>📋 Lista</h3>
-      <div id="listaGastos"></div>
-    </div>
-
-    <div class="card">
-      <h3>📈 Porcentagens</h3>
-      <div id="porcentagens"></div>
-    </div>
-  </div>
-
-  <!-- TELA META -->
-  <div class="tela" id="tela-meta">
-    <div class="card">
-      <h3>🎯 Minha Meta</h3>
-
-      <label>Valor da meta</label>
-      <input id="metaValor" type="number" value="14000">
-
-      <label>Prazo (anos)</label>
-      <input id="metaAnos" type="number" value="3">
-
-      <label>Já guardou</label>
-      <input id="jaGuardou" type="number" value="0">
-
-      <label>Rendimento %</label>
-      <input id="juros" type="number" value="6">
-
-      <button class="primary" onclick="calcularMeta()">Calcular Meta</button>
-      <div id="resultMeta"></div>
-    </div>
-
-    <div class="card">
-      <h3>🏦 Onde Guardar</h3>
-      <div class="tip">Poupança: simples, boa para reserva.</div>
-      <div class="tip">Banco digital: fácil e rápido.</div>
-      <div class="tip">Investimentos: pode render mais, estude primeiro.</div>
-    </div>
-
-    <div class="card">
-      <h3>💡 Dicas</h3>
-      <div id="dicasPessoais"></div>
-      <button class="danger" onclick="limparAtual()">Limpar Gastos</button>
-    </div>
-  </div>
-
-  <!-- MENU BOTTOM -->
-  <div class="bottom">
-    <button class="ativo" onclick="mudarTela('inicio', this)">🏠<br>Início</button>
-    <button onclick="mudarTela('perfil', this)">👤<br>Perfil</button>
-    <button onclick="mudarTela('gastos', this)">🧾<br>Gastos</button>
-    <button onclick="mudarTela('meta', this)">🎯<br>Meta</button>
-  </div>
-
+<section id="inicio" class="tela ativa">
+<div class="card">
+<h2 id="boasVindas">👋 Olá! Bora cuidar da grana?</h2>
+<p>Pequenas escolhas hoje, grandes conquistas amanhã! 💜</p>
 </div>
 
-<script>
-let gastos = [];
-let perfilAtual = localStorage.getItem('perfilAtual') || '';
-let chartBarra = null;
-let chartPizza = null;
+<div class="card">
+<label for="mes">📅 Mês de referência</label>
+<input type="month" id="mes" onchange="atualizar()">
+</div>
 
-const frases = [
-  "Cada real guardado é um passo perto do sonho! 💪",
-  "Você está construindo liberdade! 🌟",
-  "Pequenos valores, grandes conquistas! 🚀",
-  "Hoje cuida do dinheiro, amanhã ele cuida de você! ❤️",
-  "Não desista! Sua meta está perto! 🎯",
-  "Economizar é se amar! 🥰",
-  "Você consegue! 🏆",
-  "Guarde hoje, sorria amanhã! 😍"
+<div class="resumo">
+<div class="box"><p>💚 Ganhos</p><h2 class="verde" id="ganhos">R$ 0,00</h2></div>
+<div class="box"><p>💗 Despesas</p><h2 class="vermelho" id="despesas">R$ 0,00</h2></div>
+<div class="box"><p>✨ Saldo</p><h2 id="saldo">R$ 0,00</h2></div>
+<div class="box"><p>🎮 Lazer</p><h2 class="amarelo" id="lazer">R$ 0,00</h2></div>
+</div>
+
+<div class="card" style="margin-top:15px">
+<h2>📊 Para onde foi seu dinheiro?</h2>
+<div id="graficoGastos"></div>
+</div>
+
+<div class="card">
+<h2>🏁 Desafios financeiros</h2>
+<p class="aviso">Complete missões para ganhar conquistas e XP.</p>
+<div class="grade" id="listaDesafios"></div>
+</div>
+
+<div class="card">
+<h2>🗓️ Desafio semanal</h2>
+<h3>🔥 Missão: Organização Financeira</h3>
+<p>Registre movimentações em três dias diferentes da semana.</p>
+<p class="aviso" id="periodoSemana"></p>
+<div class="barra"><div class="progresso" id="barraSemanal"></div></div>
+<p id="progressoSemanal"></p>
+<div class="premio" id="premioSemanal"></div>
+<p class="aviso">A missão reinicia toda segunda-feira. As medalhas anteriores permanecem salvas.</p>
+</div>
+
+<div class="card">
+<h2>🌟 Seu nível</h2>
+<div class="nivel">
+<div class="icone" id="iconeNivel">🌱</div>
+<h2 id="nomeNivel">Iniciante</h2>
+<p id="xpTotal">0 XP</p>
+<div class="barra"><div class="progresso" id="barraNivel"></div></div>
+<p id="proximoNivel"></p>
+</div>
+</div>
+
+<div class="card">
+<h2>🏆 Minhas conquistas</h2>
+<div id="listaConquistas"></div>
+</div>
+
+<div class="card">
+<h2>💡 Dicas para adolescentes</h2>
+<div class="dica">🎧 <b>Espere 24 horas:</b> pense antes de comprar por impulso.</div>
+<div class="dica">📱 <b>Revise assinaturas:</b> cancele serviços que não utiliza.</div>
+<div class="dica">🍿 <b>Planeje seus rolês:</b> defina um limite antes de sair.</div>
+<div class="dica">🎯 <b>Guarde aos poucos:</b> até R$ 5 por semana ajudam.</div>
+<div class="dica">🧠 <b>Compare preços:</b> pesquise antes de comprar.</div>
+<div class="dica">🔒 <b>Proteja seus dados:</b> nunca compartilhe senhas bancárias.</div>
+</div>
+
+<div class="card">
+<h2>🧠 Dica personalizada</h2>
+<div class="dica" id="dicaPessoal"></div>
+</div>
+</section>
+
+<section id="gastos" class="tela">
+<div class="card">
+<h2>💸 Registrar movimentação</h2>
+<form id="formMovimento">
+<label for="tipo">Tipo</label>
+<select id="tipo" onchange="atualizarCategorias()">
+<option value="despesa">💗 Despesa</option>
+<option value="ganho">💚 Ganho</option>
+</select>
+<label for="categoria">Categoria</label>
+<select id="categoria"></select>
+<label for="descricao">Descrição</label>
+<input id="descricao" maxlength="80" placeholder="Ex.: Lanche na escola" required>
+<label for="valor">Valor (R$)</label>
+<input id="valor" type="number" min="0.01" step="0.01" placeholder="Ex.: 25.50" required>
+<label for="data">Data</label>
+<input id="data" type="date" required>
+<button class="btn" type="submit">➕ Adicionar movimentação</button>
+</form>
+</div>
+<div class="card">
+<h2>📋 Histórico do mês</h2>
+<div id="listaMovimentos"></div>
+<button class="btn azul" onclick="exportarCSV()">📥 Baixar relatório CSV</button>
+</div>
+</section>
+
+<section id="metas" class="tela">
+<div class="card">
+<h2>🎯 Criar uma meta</h2>
+<form id="formMeta">
+<label for="nomeMeta">Nome do sonho</label>
+<input id="nomeMeta" maxlength="60" placeholder="Ex.: Comprar um notebook" required>
+<label for="valorMeta">Valor da meta (R$)</label>
+<input id="valorMeta" type="number" min="0.01" step="0.01" required>
+<label for="guardadoMeta">Quanto já guardou? (R$)</label>
+<input id="guardadoMeta" type="number" min="0" step="0.01" value="0" required>
+<button class="btn" type="submit">🚀 Criar meta</button>
+</form>
+</div>
+<div class="card">
+<h2>🏆 Meus sonhos</h2>
+<div id="listaMetas"></div>
+<p class="aviso">O dinheiro das metas é acompanhado separadamente. Adicionar valor a uma meta não cria automaticamente uma despesa.</p>
+</div>
+</section>
+
+<section id="perfil" class="tela">
+<div class="card">
+<h2>👤 Meu perfil</h2>
+<form id="formPerfil">
+<label for="nome">Seu nome</label>
+<input id="nome" maxlength="35" placeholder="Ex.: Ana Júlia">
+<label for="porcentagemLazer">Porcentagem para lazer (%)</label>
+<input id="porcentagemLazer" type="number" min="0" max="100" step="1" value="10" required>
+<button class="btn" type="submit">💾 Salvar perfil</button>
+</form>
+</div>
+<div class="card">
+<h2>💾 Seus dados</h2>
+<p class="aviso">Os dados ficam salvos somente neste navegador. Não há login nem sincronização entre aparelhos.</p>
+<button class="btn azul" onclick="exportarBackup()">📦 Exportar backup</button>
+<button class="btn" onclick="document.getElementById('arquivoBackup').click()">📂 Importar backup</button>
+<input type="file" id="arquivoBackup" accept=".json,application/json" style="display:none" onchange="importarBackup(event)">
+<button class="btn perigo" onclick="apagarTudo()">🗑️ Apagar todos os dados</button>
+</div>
+</section>
+</div>
+
+<footer>💜 Finanças Jovem<br>Aprender a cuidar do dinheiro também pode ser divertido!</footer>
+
+<script>
+"use strict";
+
+const CHAVE = "financasJovemCompletoV1";
+
+function dadosIniciais(){
+  return {nome:"",lazerPct:10,movimentos:[],metas:[],premios:[]};
+}
+
+let dados = dadosIniciais();
+
+const categorias = {
+  despesa:["🍔 Alimentação","🎮 Games","🎬 Lazer","🚌 Transporte","📚 Estudos","🛍️ Compras","📱 Assinaturas","🏠 Casa","💊 Saúde","✨ Outros"],
+  ganho:["💰 Mesada","💼 Trabalho","🎁 Presente","🛒 Vendas","✨ Outros"]
+};
+
+const niveis = [
+  {xp:0,nome:"Iniciante",icone:"🌱"},
+  {xp:50,nome:"Explorador",icone:"🧭"},
+  {xp:120,nome:"Estrategista",icone:"⚡"},
+  {xp:220,nome:"Guardião da Grana",icone:"🛡️"},
+  {xp:400,nome:"Mestre das Finanças",icone:"👑"}
 ];
 
-function money(v){
-  return Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const $ = id => document.getElementById(id);
+
+function dinheiro(v){
+  return Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 }
 
-function mudarTela(nome, btn){
-  document.querySelectorAll('.tela').forEach(t=>t.classList.remove('ativa'));
-  document.getElementById('tela-'+nome).classList.add('ativa');
-
-  document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('ativo'));
-  btn.classList.add('ativo');
+function dataLocal(d=new Date()){
+  return [
+    d.getFullYear(),
+    String(d.getMonth()+1).padStart(2,"0"),
+    String(d.getDate()).padStart(2,"0")
+  ].join("-");
 }
 
-function novaFrase(){
-  const i = Math.floor(Math.random() * frases.length);
-  document.getElementById('fraseMotiv').textContent = frases[i];
+function idNovo(){
+  return Date.now().toString(36)+Math.random().toString(36).slice(2,10);
 }
 
-function ativarNotificacao(){
-  if(!("Notification" in window)){
-    document.getElementById('statusNotif').textContent = "Não aceita";
-    return;
+function criar(tag,texto,classe){
+  const e=document.createElement(tag);
+  if(texto!==undefined)e.textContent=texto;
+  if(classe)e.className=classe;
+  return e;
+}
+
+function valorValido(v,zero=false){
+  if(v==="" || v===null || v===undefined)return null;
+  const n=Number(v);
+  if(!Number.isFinite(n)||n>=10000000000)return null;
+  if(zero?n<0:n<=0)return null;
+  const arredondado=Math.round(n*100)/100;
+  if(!zero&&arredondado<=0)return null;
+  return arredondado;
+}
+
+function salvar(){
+  try{
+    localStorage.setItem(CHAVE,JSON.stringify(dados));
+    return true;
+  }catch(e){
+    alert("Não foi possível salvar neste navegador.");
+    return false;
   }
-  Notification.requestPermission().then(p=>{
-    if(p === "granted"){
-      document.getElementById('statusNotif').textContent = "✅ Ativado!";
-      new Notification("Olá! 💰", { body: "Vamos economizar!" });
+}
+
+function carregar(){
+  try{
+    const d=JSON.parse(localStorage.getItem(CHAVE));
+    if(d&&typeof d==="object"){
+      dados={...dadosIniciais(),...d};
     }
+  }catch(e){
+    console.warn("Dados locais não puderam ser lidos.");
+  }
+  if(!Array.isArray(dados.movimentos))dados.movimentos=[];
+  if(!Array.isArray(dados.metas))dados.metas=[];
+  if(!Array.isArray(dados.premios))dados.premios=[];
+}
+
+function mudarTela(nome,botao){
+  document.querySelectorAll(".tela").forEach(t=>t.classList.remove("ativa"));
+  $(nome).classList.add("ativa");
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("ativo"));
+  botao.classList.add("ativo");
+  atualizar();
+}
+
+function atualizarCategorias(){
+  const select=$("categoria");
+  select.replaceChildren();
+  categorias[$("tipo").value].forEach(c=>{
+    const o=criar("option",c);
+    o.value=c;
+    select.appendChild(o);
   });
 }
 
-function salvarSonhos(){
-  if(!perfilAtual){
-    alert("Salve o perfil primeiro!");
-    return;
-  }
-  localStorage.setItem('sonhos_'+perfilAtual, document.getElementById('sonhos').value);
-  mostrarSonhos();
-  alert("Sonhos salvos!");
+function movimentosMes(){
+  return dados.movimentos
+    .filter(m=>m.data.slice(0,7)===$("mes").value)
+    .sort((a,b)=>b.data.localeCompare(a.data));
 }
 
-function mostrarSonhos(){
-  const t = localStorage.getItem('sonhos_'+perfilAtual) || '';
-  document.getElementById('sonhos').value = t;
-  document.getElementById('mostrarSonhos').innerHTML = t ? "<strong>Sonhos:</strong><br>"+t : "Sem sonhos ainda.";
+function totalTipo(lista,tipo){
+  return lista.filter(m=>m.tipo===tipo).reduce((s,m)=>s+Number(m.valor),0);
 }
 
-function salvarPerfil(){
-  const nome = document.getElementById('nomePerfil').value.trim();
-  if(!nome){
-    alert("Digite o nome!");
-    return;
-  }
+function adicionarMovimento(e){
+  e.preventDefault();
+  const tipo=$("tipo").value;
+  const categoria=$("categoria").value;
+  const descricao=$("descricao").value.trim();
+  const valor=valorValido($("valor").value);
+  const data=$("data").value;
 
-  const dados = {
-    salario: document.getElementById('salario').value,
-    lazerPct: document.getElementById('lazerPct').value,
-    gastos: gastos,
-    metaValor: document.getElementById('metaValor').value,
-    metaAnos: document.getElementById('metaAnos').value,
-    jaGuardou: document.getElementById('jaGuardou').value,
-    juros: document.getElementById('juros').value
-  };
-
-  localStorage.setItem('perfil_'+nome, JSON.stringify(dados));
-  localStorage.setItem('perfilAtual', nome);
-  perfilAtual = nome;
-  document.getElementById('statusPerfil').textContent = "Salvo: " + nome;
-}
-
-function carregarPerfil(){
-  const nome = document.getElementById('nomePerfil').value.trim();
-  if(!nome) return alert("Digite o nome!");
-  if(!localStorage.getItem('perfil_'+nome)) return alert("Não existe!");
-
-  localStorage.setItem('perfilAtual', nome);
-  perfilAtual = nome;
-
-  const d = JSON.parse(localStorage.getItem('perfil_'+nome));
-  gastos = d.gastos || [];
-  document.getElementById('salario').value = d.salario || '';
-  document.getElementById('lazerPct').value = d.lazerPct || 10;
-  document.getElementById('metaValor').value = d.metaValor || 14000;
-  document.getElementById('metaAnos').value = d.metaAnos || 3;
-  document.getElementById('jaGuardou').value = d.jaGuardou || 0;
-  document.getElementById('juros').value = d.juros || 6;
-  document.getElementById('statusPerfil').textContent = "Carregado: " + nome;
-
-  mostrarSonhos();
-  render();
-  calcular();
-  calcularMeta();
-}
-
-function apagarPerfil(){
-  const nome = document.getElementById('nomePerfil').value.trim();
-  if(!nome) return;
-  if(confirm("Apagar?")){
-    localStorage.removeItem('perfil_'+nome);
-    localStorage.removeItem('sonhos_'+nome);
-    localStorage.removeItem('perfilAtual');
-    perfilAtual = '';
-    gastos = [];
-    location.reload();
-  }
-}
-
-function addGasto(){
-  if(!perfilAtual) return alert("Salve o perfil primeiro!");
-
-  const cat = document.getElementById('categoria').value;
-  const val = parseFloat(document.getElementById('valorGasto').value);
-
-  if(!val || val <= 0) return alert("Valor inválido!");
-
-  gastos.push({cat, val});
-  document.getElementById('valorGasto').value = '';
-  render();
-  calcular();
-  salvarPerfil();
-}
-
-function addCategoria(){
-  const n = prompt("Nova categoria:");
-  if(!n) return;
-  const o = document.createElement('option');
-  o.value = n;
-  o.textContent = n;
-  document.getElementById('categoria').appendChild(o);
-}
-
-function remover(i){
-  gastos.splice(i,1);
-  render();
-  calcular();
-  salvarPerfil();
-}
-
-function render(){
-  const div = document.getElementById('listaGastos');
-  div.innerHTML = '';
-
-  if(gastos.length === 0){
-    div.innerHTML = '<p style="color:#777;">Nenhum gasto.</p>';
+  if(!descricao||valor===null||!data||!categorias[tipo].includes(categoria)){
+    alert("Confira os dados da movimentação.");
     return;
   }
 
-  gastos.forEach((g,i)=>{
-    div.innerHTML += `
-      <div class="gasto">
-        <strong>${g.cat}</strong>
-        <span>${money(g.val)}</span>
-        <button style="width:auto;background:#ef4444;color:#fff;padding:6px 12px" onclick="remover(${i})">X</button>
-      </div>
-    `;
+  const registro={id:idNovo(),tipo,categoria,descricao,valor,data};
+  dados.movimentos.push(registro);
+
+  if(!salvar()){
+    dados.movimentos.pop();
+    return;
+  }
+
+  $("formMovimento").reset();
+  $("data").value=dataLocal();
+  $("mes").value=data.slice(0,7);
+  atualizarCategorias();
+  atualizar();
+  alert("✅ Movimentação adicionada e totais atualizados!");
+}
+
+function excluirMovimento(id){
+  if(!confirm("Excluir esta movimentação?"))return;
+  dados.movimentos=dados.movimentos.filter(m=>m.id!==id);
+  salvar();
+  atualizar();
+}
+
+function mostrarMovimentos(lista){
+  const caixa=$("listaMovimentos");
+  caixa.replaceChildren();
+
+  if(!lista.length){
+    caixa.appendChild(criar("p","Nenhuma movimentação neste mês.","aviso"));
+    return;
+  }
+
+  lista.forEach(m=>{
+    const linha=criar("div",undefined,"linha");
+    const info=criar("div");
+    info.append(
+      criar("strong",m.descricao),
+      criar("small",m.categoria+" • "+m.data.split("-").reverse().join("/"))
+    );
+
+    const lado=criar("div");
+    lado.style.textAlign="right";
+    lado.appendChild(criar(
+      "strong",
+      (m.tipo==="ganho"?"+ ":"- ")+dinheiro(m.valor),
+      m.tipo==="ganho"?"verde":"vermelho"
+    ));
+
+    const excluir=criar("button","Excluir");
+    excluir.onclick=()=>excluirMovimento(m.id);
+    lado.appendChild(excluir);
+    linha.append(info,lado);
+    caixa.appendChild(linha);
   });
 }
 
-function calcular(){
-  const salario = parseFloat(document.getElementById('salario').value) || 0;
-  const lazerPct = parseFloat(document.getElementById('lazerPct').value) || 0;
-  const total = gastos.reduce((s,g)=>s+g.val,0);
-  const sobra = salario - total;
-  const lazer = sobra > 0 ? sobra * lazerPct / 100 : 0;
+function mostrarGrafico(lista,total){
+  const caixa=$("graficoGastos");
+  caixa.replaceChildren();
+  const grupos={};
 
-  document.getElementById('entrada').textContent = money(salario);
-  document.getElementById('totalGasto').textContent = money(total);
-  document.getElementById('sobra').textContent = money(sobra);
-  document.getElementById('lazer').textContent = money(lazer);
-
-  const ag = {};
-  gastos.forEach(g=> ag[g.cat] = (ag[g.cat]||0) + g.val);
-
-  let maior = '';
-  let maiorV = 0;
-  Object.keys(ag).forEach(c=>{
-    if(ag[c] > maiorV){
-      maiorV = ag[c];
-      maior = c;
-    }
+  lista.filter(m=>m.tipo==="despesa").forEach(m=>{
+    grupos[m.categoria]=(grupos[m.categoria]||0)+m.valor;
   });
 
-  if(maior){
-    const p = salario > 0 ? (maiorV/salario*100) : 0;
-    document.getElementById('maiorGasto').innerHTML =
-      `<div class="alert">🏆 <strong>${maior}</strong><br>${money(maiorV)}<br>${p.toFixed(1)}% do salário</div>`;
-  } else {
-    document.getElementById('maiorGasto').innerHTML = '';
-  }
+  const itens=Object.entries(grupos).sort((a,b)=>b[1]-a[1]);
 
-  let html = '';
-  Object.keys(ag).forEach(c=>{
-    const p = salario > 0 ? (ag[c]/salario*100) : 0;
-    html += `<div style="margin-bottom:10px;"><strong>${c}</strong><br>${money(ag[c])} - ${p.toFixed(1)}%</div>`;
-  });
-  document.getElementById('porcentagens').innerHTML = html;
-
-  let d = '';
-  if(salario === 0){
-    d = '<div class="alert">Coloque seu salário!</div>';
-  } else if(sobra < 0){
-    d = '<div class="alert">Você está gastando mais que ganha!</div>';
-  } else {
-    d = `<div class="tip">Você consegue guardar ${money(sobra - lazer)} por mês!</div>`;
-  }
-  document.getElementById('dicasPessoais').innerHTML = d;
-}
-
-function calcularMeta(){
-  const meta = parseFloat(document.getElementById('metaValor').value) || 0;
-  const anos = parseFloat(document.getElementById('metaAnos').value) || 0;
-  const ja = parseFloat(document.getElementById('jaGuardou').value) || 0;
-  const juros = parseFloat(document.getElementById('juros').value) || 0;
-
-  const faltam = meta - ja;
-  const meses = anos * 12;
-
-  if(faltam <= 0){
-    document.getElementById('resultMeta').innerHTML = '<div class="tip">Você já atingiu! 🎉</div>';
+  if(!itens.length){
+    caixa.appendChild(criar("p","Registre uma despesa para visualizar o gráfico.","aviso"));
     return;
   }
 
-  const mensal = faltam / meses;
- 
+  itens.forEach(([categoria,valor])=>{
+    const p=total>0?valor/total*100:0;
+    const div=criar("div",undefined,"grafico");
+    div.appendChild(criar("small",categoria+" • "+dinheiro(valor)+" • "+p.toFixed(1)+"%"));
+
+    const barra=criar("div",undefined,"barra");
+    const preenchimento=criar("div",undefined,"progresso");
+    preenchimento.style.width=p+"%";
+    barra.appendChild(preenchimento);
+    div.appendChild(barra);
+    caixa.appendChild(div);
+  });
+}
+
+function atualizarResumo(lista){
+  const ganhos=totalTipo(lista,"ganho");
+  const gastos=totalTipo(lista,"despesa");
+  const saldo=ganhos-gastos;
+  const lazerGasto=lista
+    .filter(m=>m.tipo==="despesa"&&m.categoria==="🎬 Lazer")
+    .reduce((s,m)=>s+m.valor,0);
+
+  const lazer=Math.max(0,ganhos*Number(dados.lazerPct)/100-lazerGasto);
+
+  $("ganhos").textContent=dinheiro(ganhos);
+  $("despesas").textContent=dinheiro(gastos);
+  $("saldo").textContent=dinheiro(saldo);
+  $("saldo").className=saldo<0?"vermelho":"verde";
+  $("lazer").textContent=dinheiro(lazer);
+
+  $("boasVindas").textContent=dados.nome
+    ?"👋 Olá, "+dados.nome+"! Bora cuidar da grana?"
+    :"👋 Olá! Bora cuidar da grana?";
+
+  $("dicaPessoal").textContent=ganhos===0
+    ?"Registre sua mesada, salário ou outros ganhos para começar."
+    :saldo<0
+    ?"🚨 Atenção! Você gastou mais do que recebeu neste mês."
+    :gastos>ganhos*0.8
+    ?"⚠️ Você já gastou mais de 80% dos ganhos deste mês."
+    :"💚 Muito bem! Seu saldo está positivo. Pense em guardar uma parte.";
+
+  mostrarGrafico(lista,gastos);
+  return {ganhos,gastos,saldo};
+}
+
+function desafiosDoMes(lista,ganhos,gastos){
+  const despesas=lista.filter(m=>m.tipo==="despesa").length;
+  const entradas=lista.filter(m=>m.tipo==="ganho").length;
+
+  return [
+    {nome:"🚀 Primeiro passo",desc:"Registre uma movimentação.",atual:Math.min(lista.length,1),meta:1},
+    {nome:"💚 Primeira entrada",desc:"Registre um ganho.",atual:Math.min(entradas,1),meta:1},
+    {nome:"🕵️ Detetive dos gastos",desc:"Registre 5 despesas.",atual:Math.min(despesas,5),meta:5},
+    {nome:"🎯 Sonhador",desc:"Crie uma meta financeira.",atual:Math.min(dados.metas.length,1),meta:1},
+    {nome:"⚖️ Saldo positivo",desc:"Tenha ganhos maiores ou iguais aos gastos.",atual:ganhos>0&&ganhos>=gastos?1:0,meta:1}
+  ];
+}
+
+function mostrarDesafios(lista,ganhos,gastos){
+  const caixa=$("listaDesafios");
+  caixa.replaceChildren();
+
+  desafiosDoMes(lista,ganhos,gastos).forEach(d=>{
+    const pronto=d.atual>=d.meta;
+    const card=criar("div",undefined,"desafio"+(pronto?" concluido":""));
+    card.append(
+      criar("h3",d.nome+(pronto?" ✅":"")),
+      criar("p",d.desc)
+    );
+
+    const barra=criar("div",undefined,"barra");
+    const progresso=criar("div",undefined,"progresso");
+    progresso.style.width=(d.atual/d.meta*100)+"%";
+    barra.appendChild(progresso);
+    card.append(barra,criar("small",d.atual+"/"+d.meta+" concluído"));
+    caixa.appendChild(card);
+  });
+}
+
+function inicioSemana(){
+  const hoje=new Date();
+  const segunda=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate());
+  segunda.setDate(segunda.getDate()-(segunda.getDay()+6)%7);
+  return segunda;
+}
+
+function desafioSemanal(){
+  const segunda=inicioSemana();
+  const domingo=new Date(segunda);
+  domingo.setDate(domingo.getDate()+6);
+
+  const inicio=dataLocal(segunda);
+  const fim=dataLocal(domingo);
+
+  const dias=new Set(
+    dados.movimentos
+      .filter(m=>m.data>=inicio&&m.data<=fim)
+      .map(m=>m.data)
+  );
+
+  const progresso=Math.min(3,dias.size);
+
+  $("periodoSemana").textContent=
+    "Semana: "+inicio.split("-").reverse().join("/")+
+    " a "+fim.split("-").reverse().join("/");
+
+  $("barraSemanal").style.width=(progresso/3*100)+"%";
+  $("progressoSemanal").textContent=progresso+"/3 dias registrados";
+
+  if(progresso===3&&!dados.premios.includes(inicio)){
+    dados.premios.push(inicio);
+    salvar();
+  }
+
+  const ganhou=dados.premios.includes(inicio);
+
+  $("premioSemanal").textContent=ganhou
+    ?"🏆 Parabéns! Medalha semanal desbloqueada! +50 XP"
+    :"🔒 Recompensa: Medalha Disciplina Financeira +50 XP";
+
+  return dados.premios.length;
+}
+
+function atualizarNiveis(){
+  const movimentos=dados.movimentos;
+  const entradas=movimentos.filter(m=>m.tipo==="ganho").length;
+  const despesas=movimentos.filter(m=>m.tipo==="despesa").length;
+
+  const conquistas=[
+    {nome:"🚀 Primeiro registro",desc:"Registre uma movimentação.",ok:movimentos.length>=1,xp:20},
+    {nome:"💚 Dinheiro na mão",desc:"Registre seu primeiro ganho.",ok:entradas>=1,xp:20},
+    {nome:"🕵️ Detetive dos gastos",desc:"Registre 5 despesas.",ok:despesas>=5,xp:40},
+    {nome:"📚 Organização é tudo",desc:"Registre 10 movimentações.",ok:movimentos.length>=10,xp:50},
+    {nome:"🎯 Sonhos em ação",desc:"Crie uma meta.",ok:dados.metas.length>=1,xp:30},
+    {nome:"🏅 Disciplina semanal",desc:"Conclua um desafio semanal.",ok:dados.premios.length>=1,xp:50}
+  ];
+
+  const xpConquistas=conquistas.reduce((s,c)=>s+(c.ok?c.xp:0),0);
+  const xp=xpConquistas+dados.premios.length*50;
+
+  let indice=0;
+  niveis.forEach((n,i)=>{
+    if(xp>=n.xp)indice=i;
+  });
+
+  const atual=niveis[indice];
+  const proximo=niveis[indice+1];
+
+  $("iconeNivel").textContent=atual.icone;
+  $("nomeNivel").textContent="Nível "+(indice+1)+" • "+atual.nome;
+  $("xpTotal").textContent=xp+" XP acumulados";
+
+  if(proximo){
+    const percentual=(xp-atual.xp)/(proximo.xp-atual.xp)*100;
+    $("barraNivel").style.width=Math.min(100,percentual)+"%";
+    $("proximoNivel").textContent=
+      "Faltam "+(proximo.xp-xp)+" XP para "+proximo.nome;
+  }else{
+    $("barraNivel").style.width="100%";
+    $("proximoNivel").textContent="👑 Você alcançou o nível máximo!";
+  }
+
+  const caixa=$("listaConquistas");
+  caixa.replaceChildren();
+
+  conquistas.forEach(c=>{
+    const card=criar(
+      "div",undefined,
+      "conquista "+(c.ok?"concluida":"bloqueada")
+    );
+
+    card.append(
+      criar("h3",c.nome+(c.ok?" ✅":" 🔒")),
+      criar("p",c.desc),
+      criar("small",(c.ok?"Conquistada":"Bloqueada")+" • "+c.xp+" XP")
+    );
+
+    caixa.appendChild(card);
+  });
+}
+
+function adicionarMeta(e){
+  e.preventDefault();
+
+  const nome=$("nomeMeta").value.trim();
+  const valor=valorValido($("valorMeta").value);
+  const guardado=valorValido($("guardadoMeta").value,true);
+
+  if(!nome||valor===null||guardado===null){
+    alert("Preencha os dados da meta corretamente.");
+    return;
+  }
+
+  const meta={id:idNovo(),nome,valor,guardado};
+  dados.metas.push(meta);
+
+  if(!salvar()){
+    dados.metas.pop();
+    return;
+  }
+
+  $("formMeta").reset();
+  $("guardadoMeta").value="0";
+  atualizar();
+  alert("🎯 Meta criada!");
+}
+
+function adicionarNaMeta(id){
+  const meta=dados.metas.find(m=>m.id===id);
+  if(!meta)return;
+
+  const texto=prompt("Quanto deseja guardar? Ex.: 25,50");
+  if(texto===null)return;
+
+  const valor=valorValido(texto.trim().replace(",","."));
+
+  if(valor===null){
+    alert("Digite um valor positivo válido.");
+    return;
+  }
+
+  meta.guardado=Math.round((meta.guardado+valor)*100)/100;
+  salvar();
+  atualizar();
+}
+
+function excluirMeta(id){
+  if(!confirm("Excluir esta meta?"))return;
+  dados.metas=dados.metas.filter(m=>m.id!==id);
+  salvar();
+  atualizar();
+}
+
+function mostrarMetas(){
+  const caixa=$("listaMetas");
+  caixa.replaceChildren();
+
+  if(!dados.metas.length){
+    caixa.appendChild(criar("p","Nenhuma meta cadastrada.","aviso"));
+    return;
+  }
+
+  dados.metas.forEach(m=>{
+    const p=Math.min(100,m.guardado/m.valor*100);
+    const card=criar("div",undefined,"meta");
+
+    card.append(
+      criar("h3",m.nome),
+      criar("p",dinheiro(m.guardado)+" de "+dinheiro(m.valor)+" • "+p.toFixed(0)+"%")
+    );
+
+    const barra=criar("div",undefined,"barra");
+    const progresso=criar("div",undefined,"progresso");
+    progresso.style.width=p+"%";
+    barra.appendChild(progresso);
+    card.appendChild(barra);
+
+    const adicionar=criar("button","💰 Guardar valor","btn");
+    adicionar.onclick=()=>adicionarNaMeta(m.id);
+
+    const excluir=criar("button","Excluir meta","btn perigo");
+    excluir.onclick=()=>excluirMeta(m.id);
+
+    card.append(adicionar,excluir);
+    caixa.appendChild(card);
+  });
+}
+
+function salvarPerfil(e){
+  e.preventDefault();
+
+  const pct=Number($("porcentagemLazer").value);
+  if(!Number.isFinite(pct)||pct<0||pct>100){
+    alert("A porcentagem deve estar entre 0 e 100.");
+    return;
+  }
+
+  dados.nome=$("nome").value.trim();
+  dados.lazerPct=pct;
+  salvar();
+  atualizar();
+  alert("💜 Perfil salvo!");
+}
+
+function baixar(texto,nome,tipo){
+  const blob=new Blob([texto],{type:tipo});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download=nome;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function exportarCSV(){
+  const linhas=[
+    ["Data","Tipo","Categoria","Descrição","Valor"],
+    ...movimentosMes().map(m=>[
+      m.data,m.tipo,m.categoria,m.descricao,
+      m.valor.toFixed(2).replace(".",",")
+    ])
+  ];
+
+  const csv="\uFEFF"+linhas.map(l=>
+    l.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(";")
+  ).join("\r\n");
+
+  baixar(csv,"financas-jovem-"+$("mes").value+".csv","text/csv;charset=utf-8");
+}
+
+function exportarBackup(){
+  baixar(
+    JSON.stringify(dados,null,2),
+    "financas-jovem-backup.json",
+    "application/json"
+  );
+}
+
+async function importarBackup(e){
+  const arquivo=e.target.files[0];
+  if(!arquivo)return;
+
+  try{
+    if(arquivo.size>2000000)throw Error("Arquivo muito grande.");
+
+    const novo=JSON.parse(await arquivo.text());
+
+    if(
+      !novo||
+      !Array.isArray(novo.movimentos)||
+      !Array.isArray(novo.metas)||
+      !Array.isArray(novo.premios)||
+      novo.movimentos.length>10000||
+      novo.metas.length>1000||
+      novo.premios.length>1000
+    )throw Error("Estrutura inválida.");
+
+    if(!novo.movimentos.every(m=>
+      typeof m.id==="string"&&
+      typeof m.descricao==="string"&&
+      typeof m.categoria==="string"&&
+      ["ganho","despesa"].includes(m.tipo)&&
+      /^\d{4}-\d{2}-\d{2}$/.test(m.data)&&
+      valorValido(m.valor)!==null
+    ))throw Error("Movimentações inválidas.");
+
+    if(!novo.metas.every(m=>
+      typeof m.id==="string"&&
+      typeof m.nome==="string"&&
+      valorValido(m.valor)!==null&&
+      valorValido(m.guardado,true)!==null
+    ))throw Error("Metas inválidas.");
+
+    if(!novo.premios.every(p=>
+      typeof p==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(p)
+    ))throw Error("Prêmios inválidos.");
+
+    if(!confirm("Substituir todos os dados atuais pelo backup?"))return;
+
+    dados={
+      nome:String(novo.nome||"").slice(0,35),
+      lazerPct:Math.max(0,Math.min(100,Number(novo.lazerPct)||0)),
+      movimentos:novo.movimentos,
+      metas:novo.metas,
+      premios:novo.premios
+    };
+
+    salvar();
+    $("nome").value=dados.nome;
+    $("porcentagemLazer").value=dados.lazerPct;
+    atualizar();
+    alert("✅ Backup importado!");
+  }catch(erro){
+    alert("Não foi possível importar este backup.");
+  }finally{
+    e.target.value="";
+  }
+}
+
+function apagarTudo(){
+  if(!confirm("Apagar permanentemente todos os seus registros, metas e conquistas?"))return;
+
+  dados=dadosIniciais();
+  salvar();
+
+  $("nome").value="";
+  $("porcentagemLazer").value="10";
+  atualizar();
+  alert("Dados apagados.");
+}
+
+function atualizar(){
+  const lista=movimentosMes();
+  const totais=atualizarResumo(lista);
+
+  mostrarMovimentos(lista);
+  mostrarDesafios(lista,totais.ganhos,totais.gastos);
+  mostrarMetas();
+  desafioSemanal();
+  atualizarNiveis();
+}
+
+carregar();
+
+$("mes").value=dataLocal().slice(0,7);
+$("data").value=dataLocal();
+$("nome").value=dados.nome;
+$("porcentagemLazer").value=dados.lazerPct;
+
+$("formMovimento").addEventListener("submit",adicionarMovimento);
+$("formMeta").addEventListener("submit",adicionarMeta);
+$("formPerfil").addEventListener("submit",salvarPerfil);
+
+atualizarCategorias();
+atualizar();
+</script>
+
+</body>
+</html>
